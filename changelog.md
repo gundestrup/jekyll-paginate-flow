@@ -3,6 +3,13 @@
 
 ## Unreleased
 
+### Fixed
+
+- Group-index pages no longer reject deeper-level group placeholders in
+  template titles: internal group-index nodes now bind only their prefix
+  keys and preserve deeper placeholders (`{{ subcategory }}` stays
+  literal on the intermediate index and resolves on the leaf).
+
 ## 0.3.0.beta - 2026-12-30
 
 ### Added
