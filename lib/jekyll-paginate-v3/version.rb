@@ -4,7 +4,7 @@ module Jekyll
 module Plugins
 
 module PaginateV3
-	VERSION = '0.2.2.alpha'
+	VERSION = '0.3.0.beta'
 end
 
 end

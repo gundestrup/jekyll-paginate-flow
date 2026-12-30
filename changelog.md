@@ -3,6 +3,8 @@
 
 ## Unreleased
 
+## 0.3.0.beta - 2026-12-30
+
 ### Added
 
 - `pagination.group_indexes`: opt-in group index pages. When enabled, the
