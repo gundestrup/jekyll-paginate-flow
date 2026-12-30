@@ -25,7 +25,7 @@ class Model
 		@generated_index_sets.each do |set_id, set_entries|
 			next if set_entries.empty?
 
-			ordered_entries = ordered_grouped_set_entries(set_entries)
+			ordered_entries = ordered_grouped_set_entries(merge_grouped_set_entries(set_entries))
 			next if ordered_entries.empty?
 			set_log_lambda = ordered_entries.first['log_lambda']
 			navigation_log_lambda = set_log_lambda if navigation_log_lambda.nil? || ordered_entries.first['debug_enabled']
@@ -76,6 +76,30 @@ class Model
 			page_group_payloads[page_identifier] ||= {}
 			page_group_payloads[page_identifier][entry['depth']] = group_payload
 		end
+	end
+
+	# Collapses the index sets that share one group value into a single
+	# navigation entry. With nested grouping a parent group owns several sets:
+	# one per subgroup, plus its own group index when `group_indexes` is on.
+	#
+	# The entry links to the group's own index when there is one, otherwise to
+	# its first subgroup, and counts the distinct source items in the group.
+	def merge_grouped_set_entries(set_entries)
+		set_entries.group_by { |entry| entry.values_at('value', 'order', 'other') }.map do |_, entries|
+			representative = entries.find { |entry| entry['deepest'] } || entries.first
+			ordered_entries = [representative] + entries.reject { |entry| entry.equal?(representative) }
+			representative.merge(
+				'pages' => ordered_entries.flat_map { |entry| entry['pages'] },
+				'count' => grouped_source_item_count(entries)
+			)
+		end
+	end
+
+	# Counts distinct source items, ignoring group indexes because their items
+	# are generated pages.
+	def grouped_source_item_count(entries)
+		source_pages = entries.reject { |entry| entry['group_index'] }.flat_map { |entry| entry['pages'] }
+		source_pages.flat_map { |page| page.pager.to_h['items'] }.uniq(&:object_id).length
 	end
 
 	# Orders grouped-set entries according to configured sort direction.

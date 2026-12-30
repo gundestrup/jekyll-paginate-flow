@@ -114,7 +114,11 @@ class Sorter
 				if token =~ /\A(asc|ascending|desc|descending):(.+)\z/
 					direction = Regexp.last_match(1).start_with?('asc') ? 'asc' : 'desc'
 					style = Regexp.last_match(2)
-					reorder = style if REORDER_STYLES.include?(style)
+					unless REORDER_STYLES.include?(style)
+						raise ArgumentError, "Unknown sort reorder style '#{style}' in '#{token}'. Expected one of: #{REORDER_STYLES.join(', ')}."
+					end
+
+					reorder = style
 					next
 				end
 
@@ -134,7 +138,8 @@ class Sorter
 		# - `zigzag`: alternates extremes — min, max, next-min, next-max
 		# - `cyclic`: rotates the list by half — the second half leads
 		# - `frequency`: orders by descending value occurrence count,
-		#   preserving the sorted order within equal counts
+		#   preserving the sorted order within equal counts; items without a
+		#   value keep their configured `empty:` placement
 		def reorder_items(items, instruction, frontmatter_path)
 			case instruction['reorder']
 			when 'zigzag' then zigzag_reorder(items)
@@ -168,17 +173,15 @@ class Sorter
 
 		def frequency_reorder(items, instruction, frontmatter_path)
 			field = instruction['field_segments'] || instruction['field']
-			counts = Hash.new(0)
-			item_values = {}
-			items.each do |item|
-				value_key = first_field_value(item, field, frontmatter_path).to_s
-				item_values[item] = value_key
-				counts[value_key] += 1
-			end
+			valued_items = items.map { |item| [item, first_field_value(item, field, frontmatter_path)] }
+			empty_items, present_items = valued_items.partition { |_, value| empty_value?(value) }
+			counts = present_items.map { |_, value| value.to_s }.tally
 
-			items.each_with_index.sort_by do |item, index|
-				[-counts[item_values[item]], index]
+			ordered = present_items.each_with_index.sort_by do |(_, value), index|
+				[-counts[value.to_s], index]
 			end.map(&:first)
+			ordered = instruction['empty'] == 'first' ? empty_items + ordered : ordered + empty_items
+			ordered.map(&:first)
 		end
 
 		# Binds sort placeholders and stores the structural field segments on

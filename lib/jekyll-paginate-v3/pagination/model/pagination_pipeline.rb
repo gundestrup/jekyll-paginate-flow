@@ -20,11 +20,16 @@ class Model
 		total_indexes = 0
 		collection_replacement_state = nil
 		page_one_by_signature = {}
-		variants_emitted = false
+		source_template_handled = false
+		# The first set may reset, retain or replace the source object, so later
+		# sets always expand from this untouched copy.
+		pristine_template = clone_template_for_emission(template) if config_sets.length > 1
+		set_by_destination = {}
 
 		config_sets.each_with_index do |(config, template_pagination_source), set_index|
+			set_template = set_index.zero? ? template : clone_template_for_emission(pristine_template)
 			variants = expand_template_variants(
-				template,
+				set_template,
 				config,
 				template_route: template_route,
 				template_pagination_source: template_pagination_source,
@@ -34,12 +39,15 @@ class Model
 				log("Template '#{Utils.relative_item_path(template)}' set #{set_index + 1}: grouping/layout expansion produced no variants.", 'debug')
 				next
 			end
-			variants_emitted = true
+			source_template_handled = true if set_index.zero?
 
 			variants.each_with_index do |variant, variant_index|
 				variant_template = variant['template']
 				variant_config = variant['config']
-				ensure_distinct_page_one_route!(variant_config) if set_index.positive?
+				if set_index.positive?
+					ensure_distinct_page_one_route!(variant_config)
+					isolate_group_navigation!(variant_template, set_index)
+				end
 				retain_allowed = set_index.zero? && (variant['retain_source'] || (variants.one? && variant_index.zero?))
 				retain_page_one = retain_allowed && retain_source_template_as_page_one?(template, variant_config)
 				variant_report = paginate_template_variant(
@@ -53,6 +61,7 @@ class Model
 					items_override: group_index_items_override(variant, page_one_by_signature),
 					collection_replacement_state: collection_replacement_state
 				)
+				register_set_destinations!(set_by_destination, variant_report['pages'], set_index, template) if config_sets.length > 1
 				page_one_by_signature[variant['signature']] = variant_report['page_one'] if variant['signature']
 				collection_replacement_state = variant_report['collection_replacement_state']
 				total_paginated_items += variant_report['paginated_items'].to_i
@@ -60,9 +69,9 @@ class Model
 			end
 		end
 
-		unless variants_emitted
+		unless source_template_handled
 			@remove_item_lambda.call(template)
-			log("Template '#{Utils.relative_item_path(template)}': grouping/layout expansion produced no variants; consumed template without emitting indexes.", 'debug')
+			log("Template '#{Utils.relative_item_path(template)}': first pagination set produced no variants; consumed template.", 'debug')
 		end
 
 		{
@@ -112,6 +121,7 @@ class Model
 			return {
 				'paginated_items' => 0,
 				'indexes' => 0,
+				'pages' => [],
 				'page_one' => nil,
 				'collection_replacement_state' => collection_replacement_state
 			}
@@ -142,9 +152,30 @@ class Model
 		{
 			'paginated_items' => sorted_items.length,
 			'indexes' => generated_pages.length,
+			'pages' => generated_pages,
 			'page_one' => generated_pages.first,
 			'collection_replacement_state' => collection_replacement_state
 		}
+	end
+
+	# Gives a later config set its own group navigation, since sets grouped by
+	# the same key on one template would otherwise share navigation ids.
+	def isolate_group_navigation!(variant_template, set_index)
+		Utils.arrayify(variant_template.data.dig('paginate_v3', 'groups')).each do |metadata|
+			metadata['set_id'] = "#{metadata['set_id']}-#{set_index}"
+		end
+	end
+
+	# Rejects pagination lists whose sets write the same output file. Jekyll
+	# would otherwise keep only the last page and silently lose the others.
+	def register_set_destinations!(set_by_destination, pages, set_index, template)
+		pages.each do |page|
+			destination = page.destination(@site.dest)
+			owner = set_by_destination[destination] ||= set_index
+			next if owner == set_index
+
+			raise ArgumentError, "Template '#{Utils.relative_item_path(template)}': enabled pagination list entries #{owner + 1} and #{set_index + 1} both emit '#{page.url}'. Give each entry a distinct `permalink`, for example 'news/{{ num }}'."
+		end
 	end
 
 	# Multiple paginations on one template share its route. When a later
@@ -173,11 +204,14 @@ class Model
 	end
 
 	# Collects the emitted page-one objects of a group-index variant's
-	# children so the parent can paginate over them.
+	# children, in the configured group order, so the parent can paginate over
+	# them.
 	def group_index_items_override(variant, page_one_by_signature)
 		return nil unless variant['group_index']
 
-		Utils.arrayify(variant['child_signatures']).map { |signature| page_one_by_signature[signature] }.compact
+		direction = grouped_set_sort_direction(variant['config'], variant['child_key'])
+		children = variant['children'].map { |child| child.merge('sort_direction' => direction) }
+		ordered_grouped_set_entries(children).filter_map { |child| page_one_by_signature[child['signature']] }
 	end
 
 	# Resolves, filters, sorts and windows the candidate item set for one
@@ -606,7 +640,9 @@ class Model
 		@generated_index_sets[set_id] ||= []
 		@generated_index_sets[set_id] << {
 			'pages' => generated_pages,
-			'count' => generated_pages.first.pager.total_item_count,
+			'value' => metadata['value'],
+			'deepest' => !!metadata['deepest'],
+			'group_index' => !!config['group_index'],
 			'start' => metadata['start'],
 			'end' => metadata['end'],
 			'order' => metadata['order'].to_i,

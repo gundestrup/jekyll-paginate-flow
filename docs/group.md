@@ -114,6 +114,10 @@ pagination:
 
 Placeholders in the template's `title`/`permalink` bind only the group keys up to each index's level: on an intermediate group index, deeper-level placeholders such as `{{ subcategory }}` remain literal in the emitted title, while leaf indexes resolve every key.
 
+A group index's URL stops before the first path segment that needs a deeper key. If that segment also holds the index's own key, as in `{{ category }}-{{ subcategory }}`, the key gets a segment of its own (`/catalogue/books/` alongside `/catalogue/books-hardback/`).
+
+Group indexes list their children in the direction that `sort` gives the child's group key, so `sort: category desc` reverses the categories on the template's own index. The default is ascending.
+
 
 ### Group Navigation
 
@@ -123,8 +127,8 @@ When you split pagination by group, the `paginator` object on the resulting inde
   * `key`: frontmatter key whose indexing generated this group.
   * `current`, `next`, `prev`, `first`, `last`: the current, next, previous, first and last group, where each has:
     * `num`: 1-based group number.
-    * `page`: page/document object for page 1 of that group (not set for `current`).
-    * `count`: number of items in that group.
+    * `page`: page/document object for page 1 of that group (not set for `current`). For a parent group this is its [group index](#group-indexes) if there is one, otherwise the page 1 of its first subgroup.
+    * `count`: number of distinct source items in that group, including its subgroups.
     * `start`: group start label/value.
     * `end`: group end label/value (omitted for open-ended groups).
 * `group`: shortcut to the deepest entry of `groups` (`groups[-1]`).

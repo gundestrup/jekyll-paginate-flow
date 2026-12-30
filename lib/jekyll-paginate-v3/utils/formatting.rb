@@ -59,8 +59,10 @@ module Utils
 		thousands_separator = num_format['thousands_separator'].to_s
 		decimal_separator = num_format['decimal_separator'].to_s
 
-		absolute = number.abs
-		integer_part = absolute.to_s.reverse.gsub(/(\d{3})(?=\d)/, "\\1#{thousands_separator}").reverse
+		# Joining digit groups keeps the separator verbatim, whatever its length
+		# or characters.
+		digit_groups = number.abs.digits.each_slice(3).map { |digits| digits.reverse.join }
+		integer_part = digit_groups.reverse.join(thousands_separator)
 		integer_part = "-#{integer_part}" if number.negative?
 		return integer_part if precision <= 0
 
