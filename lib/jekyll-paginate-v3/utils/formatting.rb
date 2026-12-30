@@ -43,7 +43,10 @@ module Utils
 								context: 'pagination title'
 							)
 						end
-		parsed_pattern.render(values, default_representation: :raw, slugifier: slugifier, unresolved: :error)
+		# Bound variant templates may intentionally defer placeholders that a
+		# later pipeline stage resolves (e.g. deeper group keys on intermediate
+		# group-index pages), so unresolved nodes are preserved literally.
+		parsed_pattern.render(values, default_representation: :raw, slugifier: slugifier, unresolved: :preserve)
 	end
 
 	# Formats one integer for display using a normalised `num_format` spec

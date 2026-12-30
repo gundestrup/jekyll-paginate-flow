@@ -21,10 +21,11 @@
   (min, max, next-min, next-max), usable with `asc`/`desc`.
 * ✅ 2026-12-30 — multiple paginations per template: `pagination` accepts
   a list of independent config hashes.
+* ✅ 2026-12-30 — group-index coverage deep-dive: v2 compatibility aliases
+  (`cat`/`coll`/`tag`) in group-index paths, collection/generate
+  templates with group indexes, `paginator.groups` navigation on index
+  pages, and deeper-placeholder title binding on intermediate indexes
+  (this uncovered and fixed a bug where internal nodes rejected
+  deeper-level placeholders).
 
 ## Ideas for features
-
-* Test coverage deep-dive: v2 compatibility aliases (`cat`/`coll`/`tag`)
-  in group-index paths, collection/generate templates with group indexes,
-  `paginator.groups` cross-set navigation on index pages, and title
-  binding with deeper-level placeholders on intermediate indexes.

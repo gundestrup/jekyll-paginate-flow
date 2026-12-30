@@ -340,7 +340,9 @@ class VariantExpander
 		apply_token_overrides_to_template!(
 			variant_template,
 			group_placeholder_values,
-			grouped_template_permalink: resolved_entry_template_permalink(grouped_permalink, group_placeholder_values, entry)
+			grouped_template_permalink: resolved_entry_template_permalink(grouped_permalink, group_placeholder_values, entry),
+			extra_allowed: entry['group_index'] ? group_keys : [],
+			preserve_unresolved: !!entry['group_index']
 		)
 		apply_group_metadata_to_template!(
 			variant_template,
@@ -350,7 +352,7 @@ class VariantExpander
 			compatibility_mode: variant_config['compatibility']
 		)
 
-		finalise_variant_config!(variant_config, entry, grouped_permalink, group_placeholder_values, variant_group_keys(entry, group_keys))
+		finalise_variant_config!(variant_config, entry, grouped_permalink, group_placeholder_values, variant_group_keys(entry, group_keys), all_group_keys: group_keys)
 		apply_variant_pagination_payload!(variant_template, variant_config)
 
 		{
@@ -504,7 +506,7 @@ class VariantExpander
 
 	# Mutates variant config with entry filters, grouped page2 permalink,
 	# bound placeholders, and parsed sort instructions.
-	def finalise_variant_config!(variant_config, entry, grouped_permalink, group_placeholder_values, group_keys)
+	def finalise_variant_config!(variant_config, entry, grouped_permalink, group_placeholder_values, group_keys, all_group_keys: group_keys)
 		variant_config['filters'] = Utils.deep_copy(variant_config['filters']).merge(entry['filters'])
 		if grouped_permalink.nil?
 			# Internal group-index nodes without a grouped permalink part still
@@ -523,7 +525,7 @@ class VariantExpander
 				variant_config['permalink']
 			)
 		end
-		bind_variant_config_placeholders!(variant_config, group_placeholder_values)
+		bind_variant_config_placeholders!(variant_config, group_placeholder_values, extra_allowed_keys: all_group_keys)
 		variant_config['_sort_instructions'] = Query::Sorter.parse(
 			variant_config['sort'],
 			split_delimiter: @active_split_delimiter,
@@ -828,15 +830,19 @@ class VariantExpander
 
 	# Resolves group placeholders on template frontmatter and content through the
 	# shared parser. Unknown Liquid expressions in content are left for Jekyll.
-	def apply_token_overrides_to_template!(template, group_values, grouped_template_permalink: nil)
+	def apply_token_overrides_to_template!(template, group_values, grouped_template_permalink: nil, extra_allowed: [], preserve_unresolved: false)
 		data = Utils.safe_hash(template.data)
+		allowed = (group_values.keys + extra_allowed).uniq
+		unresolved = preserve_unresolved ? :preserve : :error
 
 		if data['title'].is_a?(String)
 			data['title'] = resolve_group_placeholders(
 				data['title'],
 				group_values,
 				default_representation: :raw,
-				context: 'grouped template title'
+				context: 'grouped template title',
+				allowed: allowed,
+				unresolved: unresolved
 			)
 		end
 		if grouped_template_permalink.is_a?(String)
@@ -847,7 +853,9 @@ class VariantExpander
 				group_values,
 				default_representation: :slugify,
 				context: 'grouped template permalink',
-				allowed_filters: permalink_placeholder_filters(group_values.keys)
+				allowed: allowed,
+				allowed_filters: permalink_placeholder_filters(allowed),
+				unresolved: unresolved
 			)
 		end
 		if template.respond_to?(:content=)
@@ -1046,8 +1054,11 @@ class VariantExpander
 
 	# Parses and partially binds all pagination patterns once for the variant.
 	# Deferred page values remain as nodes for the page-emission phase.
-	def bind_variant_config_placeholders!(variant_config, group_values)
-		group_keys = group_values.keys
+	# Parses and partially binds all pagination patterns once for the variant.
+	# `extra_allowed_keys` lets internal group-index nodes parse deeper-level
+	# placeholders that stay unbound until the leaf emission.
+	def bind_variant_config_placeholders!(variant_config, group_values, extra_allowed_keys: [])
+		group_keys = (group_values.keys + extra_allowed_keys).uniq
 		bound_templates = {}
 
 		bound_templates['title'] = bind_group_template(
@@ -1115,10 +1126,10 @@ class VariantExpander
 	end
 
 	# Resolves one scalar that has no later placeholder phase.
-	def resolve_group_placeholders(pattern, group_values, default_representation:, context:, allowed_filters: nil, unknown: Support::PlaceholderTemplate::UNKNOWN_ERROR, unresolved: :error)
+	def resolve_group_placeholders(pattern, group_values, default_representation:, context:, allowed: nil, allowed_filters: nil, unknown: Support::PlaceholderTemplate::UNKNOWN_ERROR, unresolved: :error)
 		Utils.placeholder_template(
 			pattern,
-			allowed: group_values.keys,
+			allowed: allowed || group_values.keys,
 			context: context,
 			allowed_filters: allowed_filters,
 			unknown: unknown

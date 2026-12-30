@@ -112,6 +112,8 @@ pagination:
       root: 20
 ```
 
+Placeholders in the template's `title`/`permalink` bind only the group keys up to each index's level: on an intermediate group index, deeper-level placeholders such as `{{ subcategory }}` remain literal in the emitted title, while leaf indexes resolve every key.
+
 
 ### Group Navigation
 
@@ -229,7 +231,7 @@ pagination:
   permalink: "{{ category }}/{{ subcategory }} page/{{ num }}"
 ```
 
-* The first part of `permalink` becomes the actual permalink of the templates that are generated for each group. 
+* The first part of `permalink` becomes the actual permalink of the templates that are generated for each group.
 * The second part becomes the value of `permalink` in that generated template's `pagination`.
 * If only one part is defined, this is treated as the "second part" only.
 * If the "first part" is missing or misses out some of the placeholders, these are implicitly added at the front in grouping order.
