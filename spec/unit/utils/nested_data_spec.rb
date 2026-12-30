@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Utils do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Utils do
 	describe '.fetch_nested_values' do
 		it 'reads nested values through arrays of hashes' do
 			data = {

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Pagination::Paginator do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Pagination::Paginator do
 	it 'raises an error when current page exceeds total pages' do
 		expect do
 			described_class.new(
@@ -134,7 +134,7 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Pagination::Paginator do
 		page_four = Struct.new(:url, :data).new('/articles/page/4/', { 'title' => 'Articles - page 4' })
 		page_five = Struct.new(:url, :data).new('/articles/page/5/', { 'title' => 'Articles - page 5' })
 
-		page_windows = Jekyll::Plugins::PaginateV3::Utils.build_pagination_windows(10, [3, 1, 2])
+		page_windows = Jekyll::Plugins::PaginateFlow::Utils.build_pagination_windows(10, [3, 1, 2])
 		paginator = described_class.new(
 			per_page: [3, 1, 2],
 			items: (1..10).to_a,

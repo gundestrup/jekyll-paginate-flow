@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Templates::Builder do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Templates::Builder do
 	# Builds a report without touching site internals on error paths.
 	def build_with(site_config)
 		described_class.new(

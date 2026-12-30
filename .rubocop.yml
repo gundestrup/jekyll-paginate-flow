@@ -19,15 +19,15 @@ Layout/LineLength:
 # The entry file is named after the gem, not the module it defines.
 Naming/FileName:
   Exclude:
-    - 'lib/jekyll-paginate-v3.rb'
+    - 'lib/jekyll-paginate-flow.rb'
 
 # These subclasses re-initialise Jekyll objects fully (the same pattern as
 # Jekyll's own PageWithoutAFile) — calling super has no state to reuse.
 Lint/MissingSuper:
   Exclude:
-    - 'lib/jekyll-paginate-v3/pagination/pages/**/*.rb'
-    - 'lib/jekyll-paginate-v3/pagination/paginator/**/*.rb'
-    - 'lib/jekyll-paginate-v3/templates/**/*.rb'
+    - 'lib/jekyll-paginate-flow/pagination/pages/**/*.rb'
+    - 'lib/jekyll-paginate-flow/pagination/paginator/**/*.rb'
+    - 'lib/jekyll-paginate-flow/templates/**/*.rb'
 
 Metrics/BlockLength:
   Exclude:

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Utils do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Utils do
 	describe '.validate_resolved_permalink!' do
 		it 'accepts site-local paths with route-safe Unicode and extensions' do
 			%w[/ /guides/c-sharp/ /guides/café/ /feed.json].each do |permalink|

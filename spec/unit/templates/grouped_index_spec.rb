@@ -3,7 +3,7 @@
 GroupedIndexTestCollection = Struct.new(:label)
 GroupedIndexTestItem = Struct.new(:data, :collection)
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Templates::GroupedIndex do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Templates::GroupedIndex do
 	# Builds a minimal item object compatible with grouped indexing evaluation.
 	def build_item(data, collection: nil)
 		collection_object = collection.nil? ? nil : GroupedIndexTestCollection.new(collection)

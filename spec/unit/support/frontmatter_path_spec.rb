@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Support::FrontmatterPath do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Support::FrontmatterPath do
 	describe '#traverse' do
 		it 'reads values through a single array level' do
 			path = described_class.new(arrays: :expand)

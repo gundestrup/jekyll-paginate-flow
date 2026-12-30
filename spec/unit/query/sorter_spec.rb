@@ -3,7 +3,7 @@
 SorterTestCollection = Struct.new(:label)
 SorterTestItem = Struct.new(:data, :collection)
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Query::Sorter do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Query::Sorter do
 	# Builds a minimal item object compatible with sorter evaluation.
 	def build_item(data, collection: nil)
 		collection_object = collection.nil? ? nil : SorterTestCollection.new(collection)
@@ -82,7 +82,7 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Query::Sorter do
 			build_item({ 'title' => 'Second', 'details' => { 'old-shoes' => { 'name' => 'Zulu' } } }),
 			build_item({ 'title' => 'First', 'details' => { 'old-shoes' => { 'name' => 'Alpha' } } })
 		]
-		group_value = Jekyll::Plugins::PaginateV3::Support::PlaceholderTemplate::Value.new(
+		group_value = Jekyll::Plugins::PaginateFlow::Support::PlaceholderTemplate::Value.new(
 			raw: 'Old Shoes',
 			slugified: 'old-shoes'
 		)
@@ -111,7 +111,7 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Query::Sorter do
 			build_item({ 'title' => 'Second', 'details' => { 'old.shoes' => { 'name' => 'Zulu' } } }),
 			build_item({ 'title' => 'First', 'details' => { 'old.shoes' => { 'name' => 'Alpha' } } })
 		]
-		group_value = Jekyll::Plugins::PaginateV3::Support::PlaceholderTemplate::Value.new(
+		group_value = Jekyll::Plugins::PaginateFlow::Support::PlaceholderTemplate::Value.new(
 			raw: 'old.shoes',
 			slugified: 'old-shoes'
 		)
@@ -145,7 +145,7 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Query::Sorter do
 	end
 
 	it 'accepts greedy legacy group placeholders through the structural pipeline' do
-		group_value = Jekyll::Plugins::PaginateV3::Support::PlaceholderTemplate::Value.new(
+		group_value = Jekyll::Plugins::PaginateFlow::Support::PlaceholderTemplate::Value.new(
 			raw: 'Old Shoes',
 			slugified: 'old-shoes'
 		)
@@ -162,7 +162,7 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Query::Sorter do
 end
 # frozen_string_literal: true
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Query::Sorter, 'reorder styles' do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Query::Sorter, 'reorder styles' do
 	def build_item(data)
 		SorterTestItem.new(data, nil)
 	end

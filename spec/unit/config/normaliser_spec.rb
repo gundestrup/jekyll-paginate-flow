@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Config::Normaliser do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Config::Normaliser do
 	describe '.normalise_site_config' do
 		it 'coerces boundary values and falls back to safe defaults' do
 			config = described_class.normalise_site_config(
@@ -32,8 +32,8 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Config::Normaliser do
 			expect(config.dig('keywords', 'today')).to eq('today')
 			expect(config.dig('templates', 'location')).to eq('pages')
 			expect(config['collection']).to eq([
-				Jekyll::Plugins::PaginateV3::Config::COLLECTION_TARGET_SELF,
-				Jekyll::Plugins::PaginateV3::Config::COLLECTION_TARGET_SHADOW
+				Jekyll::Plugins::PaginateFlow::Config::COLLECTION_TARGET_SELF,
+				Jekyll::Plugins::PaginateFlow::Config::COLLECTION_TARGET_SHADOW
 			])
 			expect(config.dig('templates', 'generate')).to be_an(Array)
 			expect(config.dig('templates', 'generate').length).to eq(1)
@@ -159,7 +159,7 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Config::Normaliser do
 			)
 
 			expect(config['items']).to eq('products')
-			expect(config['collection']).to eq([Jekyll::Plugins::PaginateV3::Config::COLLECTION_TARGET_PAGES])
+			expect(config['collection']).to eq([Jekyll::Plugins::PaginateFlow::Config::COLLECTION_TARGET_PAGES])
 			expect(config['filters']).to include(
 				'category' => 'explicit-category',
 				'tag' => 'legacy-tag'
@@ -220,8 +220,8 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Config::Normaliser do
 			)
 
 			expect(config['collection']).to eq([
-				Jekyll::Plugins::PaginateV3::Config::COLLECTION_TARGET_PAGES,
-				Jekyll::Plugins::PaginateV3::Config::COLLECTION_TARGET_CLONE
+				Jekyll::Plugins::PaginateFlow::Config::COLLECTION_TARGET_PAGES,
+				Jekyll::Plugins::PaginateFlow::Config::COLLECTION_TARGET_CLONE
 			])
 		end
 
@@ -236,7 +236,7 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Config::Normaliser do
 				}
 			)
 
-			expect(config['collection']).to eq([Jekyll::Plugins::PaginateV3::Config::COLLECTION_TARGET_PAGES])
+			expect(config['collection']).to eq([Jekyll::Plugins::PaginateFlow::Config::COLLECTION_TARGET_PAGES])
 			expect(config['per_page']).to eq(4)
 		end
 
@@ -264,8 +264,8 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Config::Normaliser do
 			)
 
 			expect(config['collection']).to eq([
-				Jekyll::Plugins::PaginateV3::Config::COLLECTION_TARGET_SELF,
-				Jekyll::Plugins::PaginateV3::Config::COLLECTION_TARGET_SHADOW
+				Jekyll::Plugins::PaginateFlow::Config::COLLECTION_TARGET_SELF,
+				Jekyll::Plugins::PaginateFlow::Config::COLLECTION_TARGET_SHADOW
 			])
 		end
 
@@ -293,7 +293,7 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Config::Normaliser do
 					}
 				)
 
-				expect(aliased_config['collection']).to eq([Jekyll::Plugins::PaginateV3::Config::COLLECTION_TARGET_BY_KEY.fetch(keyword)])
+				expect(aliased_config['collection']).to eq([Jekyll::Plugins::PaginateFlow::Config::COLLECTION_TARGET_BY_KEY.fetch(keyword)])
 				expect(released_config['collection']).to eq([keyword])
 			end
 		end
@@ -489,8 +489,8 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Config::Normaliser do
 
 			expect(config['separator']).to eq(':')
 			expect(config['collection']).to eq([
-				Jekyll::Plugins::PaginateV3::Config::COLLECTION_TARGET_CLONE,
-				Jekyll::Plugins::PaginateV3::Config::COLLECTION_TARGET_PAGES
+				Jekyll::Plugins::PaginateFlow::Config::COLLECTION_TARGET_CLONE,
+				Jekyll::Plugins::PaginateFlow::Config::COLLECTION_TARGET_PAGES
 			])
 			expect(config.dig('filters', 'author:name')).to eq('Alice')
 		end
@@ -564,7 +564,7 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Config::Normaliser do
 
 			expect(config['items']).to eq('posts')
 			expect(config['per_page']).to eq(3)
-			expect(config['collection']).to eq([Jekyll::Plugins::PaginateV3::Config::COLLECTION_TARGET_PAGES])
+			expect(config['collection']).to eq([Jekyll::Plugins::PaginateFlow::Config::COLLECTION_TARGET_PAGES])
 			expect(config['group']).to eq([
 				{ 'on' => 'size', 'size' => 100, 'filter' => { 'min' => 10 } },
 				{ 'on' => 'tag' }

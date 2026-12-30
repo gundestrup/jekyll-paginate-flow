@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Query::Parser do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Query::Parser do
 	describe '.parse' do
 		it 'parses mixed string, hash, and delimited forms into internal entries' do
 			entries = described_class.parse(

@@ -11,12 +11,12 @@
 # Configuration parameters: TreatCommentsAsGroupSeparators, ConsiderPunctuation.
 Gemspec/OrderedDependencies:
   Exclude:
-    - 'jekyll-paginate-v3.gemspec'
+    - 'jekyll-paginate-flow.gemspec'
 
 # Offense count: 1
 Gemspec/RequiredRubyVersion:
   Exclude:
-    - 'jekyll-paginate-v3.gemspec'
+    - 'jekyll-paginate-flow.gemspec'
 
 # Offense count: 31
 # This cop supports safe autocorrection (--autocorrect).
@@ -31,7 +31,7 @@ Layout/AccessModifierIndentation:
 # SupportedStyles: with_first_argument, with_fixed_indentation
 Layout/ArgumentAlignment:
   Exclude:
-    - 'lib/jekyll-paginate-v3/templates/variant_expander.rb'
+    - 'lib/jekyll-paginate-flow/templates/variant_expander.rb'
 
 # Offense count: 14
 # This cop supports safe autocorrection (--autocorrect).
@@ -39,7 +39,7 @@ Layout/ArgumentAlignment:
 # SupportedStyles: case, end
 Layout/CaseIndentation:
   Exclude:
-    - 'lib/jekyll-paginate-v3/templates/variant_expander.rb'
+    - 'lib/jekyll-paginate-flow/templates/variant_expander.rb'
     - 'spec/integration/query/filtering_spec.rb'
     - 'spec/integration/templates/generated_grouped_indexes_spec.rb'
 
@@ -54,39 +54,39 @@ Layout/ClosingParenthesisIndentation:
 # Configuration parameters: AllowForAlignment, IndentationWidth.
 Layout/CommentIndentation:
   Exclude:
-    - 'lib/jekyll-paginate-v3/config/normaliser/site_and_templates.rb'
-    - 'lib/jekyll-paginate-v3/templates/builder/token_metadata.rb'
+    - 'lib/jekyll-paginate-flow/config/normaliser/site_and_templates.rb'
+    - 'lib/jekyll-paginate-flow/templates/builder/token_metadata.rb'
 
 # Offense count: 44
 # This cop supports safe autocorrection (--autocorrect).
 Layout/ElseAlignment:
   Exclude:
-    - 'lib/jekyll-paginate-v3/config/normaliser/core.rb'
-    - 'lib/jekyll-paginate-v3/config/normaliser/site_and_templates.rb'
-    - 'lib/jekyll-paginate-v3/pagination/model/pagination_pipeline.rb'
-    - 'lib/jekyll-paginate-v3/pagination/pages/page.rb'
-    - 'lib/jekyll-paginate-v3/pagination/paginator/core.rb'
-    - 'lib/jekyll-paginate-v3/query/filter/evaluation.rb'
-    - 'lib/jekyll-paginate-v3/query/filter/normalisation.rb'
-    - 'lib/jekyll-paginate-v3/support/frontmatter_path.rb'
-    - 'lib/jekyll-paginate-v3/support/placeholder_template.rb'
-    - 'lib/jekyll-paginate-v3/templates/builder/token_metadata.rb'
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/config_normalisation.rb'
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/numeric_and_datetime_entries.rb'
-    - 'lib/jekyll-paginate-v3/templates/variant_expander.rb'
-    - 'lib/jekyll-paginate-v3/utils/formatting.rb'
+    - 'lib/jekyll-paginate-flow/config/normaliser/core.rb'
+    - 'lib/jekyll-paginate-flow/config/normaliser/site_and_templates.rb'
+    - 'lib/jekyll-paginate-flow/pagination/model/pagination_pipeline.rb'
+    - 'lib/jekyll-paginate-flow/pagination/pages/page.rb'
+    - 'lib/jekyll-paginate-flow/pagination/paginator/core.rb'
+    - 'lib/jekyll-paginate-flow/query/filter/evaluation.rb'
+    - 'lib/jekyll-paginate-flow/query/filter/normalisation.rb'
+    - 'lib/jekyll-paginate-flow/support/frontmatter_path.rb'
+    - 'lib/jekyll-paginate-flow/support/placeholder_template.rb'
+    - 'lib/jekyll-paginate-flow/templates/builder/token_metadata.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/config_normalisation.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/numeric_and_datetime_entries.rb'
+    - 'lib/jekyll-paginate-flow/templates/variant_expander.rb'
+    - 'lib/jekyll-paginate-flow/utils/formatting.rb'
     - 'spec/support/integration_helpers.rb'
 
 # Offense count: 8
 # This cop supports safe autocorrection (--autocorrect).
 Layout/EmptyLineAfterGuardClause:
   Exclude:
-    - 'lib/jekyll-paginate-v3/pagination/model/group_navigation_and_pages.rb'
-    - 'lib/jekyll-paginate-v3/pagination/paginator/core.rb'
-    - 'lib/jekyll-paginate-v3/query/filter/evaluation.rb'
-    - 'lib/jekyll-paginate-v3/templates/builder/token_metadata.rb'
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/config_normalisation.rb'
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/mode_detection.rb'
+    - 'lib/jekyll-paginate-flow/pagination/model/group_navigation_and_pages.rb'
+    - 'lib/jekyll-paginate-flow/pagination/paginator/core.rb'
+    - 'lib/jekyll-paginate-flow/query/filter/evaluation.rb'
+    - 'lib/jekyll-paginate-flow/templates/builder/token_metadata.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/config_normalisation.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/mode_detection.rb'
 
 # Offense count: 2
 # This cop supports safe autocorrection (--autocorrect).
@@ -94,8 +94,8 @@ Layout/EmptyLineAfterGuardClause:
 # SupportedStyles: around, only_before
 Layout/EmptyLinesAroundAccessModifier:
   Exclude:
-    - 'lib/jekyll-paginate-v3/config/normaliser/legacy_compatibility.rb'
-    - 'lib/jekyll-paginate-v3/config/normaliser/site_and_templates.rb'
+    - 'lib/jekyll-paginate-flow/config/normaliser/legacy_compatibility.rb'
+    - 'lib/jekyll-paginate-flow/config/normaliser/site_and_templates.rb'
 
 # Offense count: 34
 # This cop supports safe autocorrection (--autocorrect).
@@ -162,7 +162,7 @@ Layout/HeredocIndentation:
 # SupportedStyles: normal, indented_internal_methods
 Layout/IndentationConsistency:
   Exclude:
-    - 'lib/jekyll-paginate-v3/pagination/model/pagination_pipeline.rb'
+    - 'lib/jekyll-paginate-flow/pagination/model/pagination_pipeline.rb'
 
 # Offense count: 29
 # This cop supports safe autocorrection (--autocorrect).
@@ -170,9 +170,9 @@ Layout/IndentationConsistency:
 # SupportedStyles: spaces, tabs
 Layout/IndentationStyle:
   Exclude:
-    - 'lib/jekyll-paginate-v3/pagination/paginator/compatibility_aliases.rb'
-    - 'lib/jekyll-paginate-v3/query/filter/evaluation.rb'
-    - 'lib/jekyll-paginate-v3/query/filter/normalisation.rb'
+    - 'lib/jekyll-paginate-flow/pagination/paginator/compatibility_aliases.rb'
+    - 'lib/jekyll-paginate-flow/query/filter/evaluation.rb'
+    - 'lib/jekyll-paginate-flow/query/filter/normalisation.rb'
     - 'spec/integration/query/filtering_spec.rb'
     - 'spec/integration/templates/generated_grouped_indexes_spec.rb'
 
@@ -190,20 +190,20 @@ Layout/IndentationWidth:
 Layout/LineLength:
   Exclude:
     - 'Rakefile'
-    - 'jekyll-paginate-v3.gemspec'
-    - 'lib/jekyll-paginate-v3/config/normaliser/core.rb'
-    - 'lib/jekyll-paginate-v3/config/normaliser/site_and_templates.rb'
-    - 'lib/jekyll-paginate-v3/generators/pagination_generator.rb'
-    - 'lib/jekyll-paginate-v3/pagination/model/core.rb'
-    - 'lib/jekyll-paginate-v3/pagination/model/group_navigation_and_pages.rb'
-    - 'lib/jekyll-paginate-v3/pagination/model/pagination_pipeline.rb'
-    - 'lib/jekyll-paginate-v3/query/filter/core.rb'
-    - 'lib/jekyll-paginate-v3/support/placeholder_template.rb'
-    - 'lib/jekyll-paginate-v3/templates/builder/core.rb'
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/alphabetic_and_shared_helpers.rb'
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/config_normalisation.rb'
-    - 'lib/jekyll-paginate-v3/templates/variant_expander.rb'
-    - 'lib/jekyll-paginate-v3/utils/paths.rb'
+    - 'jekyll-paginate-flow.gemspec'
+    - 'lib/jekyll-paginate-flow/config/normaliser/core.rb'
+    - 'lib/jekyll-paginate-flow/config/normaliser/site_and_templates.rb'
+    - 'lib/jekyll-paginate-flow/generators/pagination_generator.rb'
+    - 'lib/jekyll-paginate-flow/pagination/model/core.rb'
+    - 'lib/jekyll-paginate-flow/pagination/model/group_navigation_and_pages.rb'
+    - 'lib/jekyll-paginate-flow/pagination/model/pagination_pipeline.rb'
+    - 'lib/jekyll-paginate-flow/query/filter/core.rb'
+    - 'lib/jekyll-paginate-flow/support/placeholder_template.rb'
+    - 'lib/jekyll-paginate-flow/templates/builder/core.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/alphabetic_and_shared_helpers.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/config_normalisation.rb'
+    - 'lib/jekyll-paginate-flow/templates/variant_expander.rb'
+    - 'lib/jekyll-paginate-flow/utils/paths.rb'
     - 'spec/integration/compatibility/v2/autopages_spec.rb'
     - 'spec/integration/pagination/template_grouping_and_layouts_spec.rb'
     - 'spec/integration/query/items_resolution_spec.rb'
@@ -216,9 +216,9 @@ Layout/LineLength:
 Layout/TrailingEmptyLines:
   Exclude:
     - 'Gemfile'
-    - 'lib/jekyll-paginate-v3/config/normaliser.rb'
-    - 'lib/jekyll-paginate-v3/pagination/model.rb'
-    - 'lib/jekyll-paginate-v3/query/filter.rb'
+    - 'lib/jekyll-paginate-flow/config/normaliser.rb'
+    - 'lib/jekyll-paginate-flow/pagination/model.rb'
+    - 'lib/jekyll-paginate-flow/query/filter.rb'
     - 'spec/integration/query/sorting_spec.rb'
 
 # Offense count: 11
@@ -226,17 +226,17 @@ Layout/TrailingEmptyLines:
 # Configuration parameters: AllowInHeredoc.
 Layout/TrailingWhitespace:
   Exclude:
-    - 'lib/jekyll-paginate-v3/config/normaliser/core.rb'
-    - 'lib/jekyll-paginate-v3/pagination/model/pagination_pipeline.rb'
-    - 'lib/jekyll-paginate-v3/pagination/pages/document.rb'
-    - 'lib/jekyll-paginate-v3/pagination/paginator/group_reference.rb'
-    - 'lib/jekyll-paginate-v3/templates/builder/token_metadata.rb'
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/config_normalisation.rb'
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/core.rb'
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/mode_detection.rb'
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/numeric_and_datetime_entries.rb'
-    - 'lib/jekyll-paginate-v3/utils/nested_data.rb'
-    - 'lib/jekyll-paginate-v3/utils/paths.rb'
+    - 'lib/jekyll-paginate-flow/config/normaliser/core.rb'
+    - 'lib/jekyll-paginate-flow/pagination/model/pagination_pipeline.rb'
+    - 'lib/jekyll-paginate-flow/pagination/pages/document.rb'
+    - 'lib/jekyll-paginate-flow/pagination/paginator/group_reference.rb'
+    - 'lib/jekyll-paginate-flow/templates/builder/token_metadata.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/config_normalisation.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/core.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/mode_detection.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/numeric_and_datetime_entries.rb'
+    - 'lib/jekyll-paginate-flow/utils/nested_data.rb'
+    - 'lib/jekyll-paginate-flow/utils/paths.rb'
 
 # Offense count: 118
 # Configuration parameters: AllowedMethods, AllowedPatterns, CountRepeatedAttributes.
@@ -284,9 +284,9 @@ Metrics/PerceivedComplexity:
 # Configuration parameters: PreferredName.
 Naming/RescuedExceptionsVariableName:
   Exclude:
-    - 'lib/jekyll-paginate-v3/generators/pagination_generator.rb'
-    - 'lib/jekyll-paginate-v3/pagination/model/core.rb'
-    - 'lib/jekyll-paginate-v3/templates/builder/core.rb'
+    - 'lib/jekyll-paginate-flow/generators/pagination_generator.rb'
+    - 'lib/jekyll-paginate-flow/pagination/model/core.rb'
+    - 'lib/jekyll-paginate-flow/templates/builder/core.rb'
 
 # Offense count: 7
 # Configuration parameters: EnforcedStyle, CheckMethodNames, CheckSymbols, AllowedIdentifiers, AllowedPatterns.
@@ -303,15 +303,15 @@ Naming/VariableNumber:
 # SupportedStyles: prefer_alias, prefer_alias_method
 Style/Alias:
   Exclude:
-    - 'lib/jekyll-paginate-v3/pagination/pages/document.rb'
-    - 'lib/jekyll-paginate-v3/templates/document_template.rb'
+    - 'lib/jekyll-paginate-flow/pagination/pages/document.rb'
+    - 'lib/jekyll-paginate-flow/templates/document_template.rb'
 
 # Offense count: 1
 # This cop supports unsafe autocorrection (--autocorrect-all).
 # Configuration parameters: MinBranchesCount.
 Style/CaseLikeIf:
   Exclude:
-    - 'lib/jekyll-paginate-v3/config/normaliser/site_and_templates.rb'
+    - 'lib/jekyll-paginate-flow/config/normaliser/site_and_templates.rb'
 
 # Offense count: 1
 # This cop supports unsafe autocorrection (--autocorrect-all).
@@ -319,13 +319,13 @@ Style/CaseLikeIf:
 # AllowedMethods: ==, equal?, eql?
 Style/ClassEqualityComparison:
   Exclude:
-    - 'lib/jekyll-paginate-v3/support/loose_scalar.rb'
+    - 'lib/jekyll-paginate-flow/support/loose_scalar.rb'
 
 # Offense count: 1
 # This cop supports unsafe autocorrection (--autocorrect-all).
 Style/CombinableLoops:
   Exclude:
-    - 'lib/jekyll-paginate-v3/config/normaliser/legacy_compatibility.rb'
+    - 'lib/jekyll-paginate-flow/config/normaliser/legacy_compatibility.rb'
 
 # Offense count: 1
 # This cop supports safe autocorrection (--autocorrect).
@@ -333,7 +333,7 @@ Style/CombinableLoops:
 # SupportedStyles: assign_to_condition, assign_inside_condition
 Style/ConditionalAssignment:
   Exclude:
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/alphabetic_and_shared_helpers.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/alphabetic_and_shared_helpers.rb'
 
 # Offense count: 1
 # Configuration parameters: AllowedConstants.
@@ -341,7 +341,7 @@ Style/Documentation:
   Exclude:
     - 'spec/**/*'
     - 'test/**/*'
-    - 'lib/jekyll-paginate-v3.rb'
+    - 'lib/jekyll-paginate-flow.rb'
 
 # Offense count: 9
 # This cop supports unsafe autocorrection (--autocorrect-all).
@@ -349,12 +349,12 @@ Style/Documentation:
 # SupportedStyles: allowed_in_returns, forbidden
 Style/DoubleNegation:
   Exclude:
-    - 'lib/jekyll-paginate-v3/config/normaliser/core.rb'
-    - 'lib/jekyll-paginate-v3/config/normaliser/site_and_templates.rb'
-    - 'lib/jekyll-paginate-v3/pagination/model/group_navigation_and_pages.rb'
-    - 'lib/jekyll-paginate-v3/pagination/paginator/trail_reference.rb'
-    - 'lib/jekyll-paginate-v3/templates/builder/index_entries.rb'
-    - 'lib/jekyll-paginate-v3/templates/variant_expander.rb'
+    - 'lib/jekyll-paginate-flow/config/normaliser/core.rb'
+    - 'lib/jekyll-paginate-flow/config/normaliser/site_and_templates.rb'
+    - 'lib/jekyll-paginate-flow/pagination/model/group_navigation_and_pages.rb'
+    - 'lib/jekyll-paginate-flow/pagination/paginator/trail_reference.rb'
+    - 'lib/jekyll-paginate-flow/templates/builder/index_entries.rb'
+    - 'lib/jekyll-paginate-flow/templates/variant_expander.rb'
 
 # Offense count: 2
 # This cop supports safe autocorrection (--autocorrect).
@@ -362,8 +362,8 @@ Style/DoubleNegation:
 # SupportedStyles: empty, nil, both
 Style/EmptyElse:
   Exclude:
-    - 'lib/jekyll-paginate-v3/support/loose_scalar.rb'
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/alphabetic_and_shared_helpers.rb'
+    - 'lib/jekyll-paginate-flow/support/loose_scalar.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/alphabetic_and_shared_helpers.rb'
 
 # Offense count: 2
 # This cop supports unsafe autocorrection (--autocorrect-all).
@@ -373,15 +373,15 @@ Style/FrozenStringLiteralComment:
   Exclude:
     - '**/*.arb'
     - 'Gemfile'
-    - 'jekyll-paginate-v3.gemspec'
+    - 'jekyll-paginate-flow.gemspec'
 
 # Offense count: 5
 # This cop supports safe autocorrection (--autocorrect).
 # Configuration parameters: MinBodyLength, AllowConsecutiveConditionals.
 Style/GuardClause:
   Exclude:
-    - 'lib/jekyll-paginate-v3/templates/builder/token_metadata.rb'
-    - 'lib/jekyll-paginate-v3/templates/variant_expander.rb'
+    - 'lib/jekyll-paginate-flow/templates/builder/token_metadata.rb'
+    - 'lib/jekyll-paginate-flow/templates/variant_expander.rb'
 
 # Offense count: 1
 # This cop supports unsafe autocorrection (--autocorrect-all).
@@ -389,15 +389,15 @@ Style/GuardClause:
 # AllowedReceivers: Thread.current
 Style/HashEachMethods:
   Exclude:
-    - 'lib/jekyll-paginate-v3/templates/builder/definition_normalisation.rb'
+    - 'lib/jekyll-paginate-flow/templates/builder/definition_normalisation.rb'
 
 # Offense count: 3
 # This cop supports safe autocorrection (--autocorrect).
 # Configuration parameters: AllowIfModifier.
 Style/IfInsideElse:
   Exclude:
-    - 'lib/jekyll-paginate-v3/query/filter/evaluation.rb'
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/alphabetic_and_shared_helpers.rb'
+    - 'lib/jekyll-paginate-flow/query/filter/evaluation.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/alphabetic_and_shared_helpers.rb'
 
 # Offense count: 81
 # This cop supports safe autocorrection (--autocorrect).
@@ -409,16 +409,16 @@ Style/IfUnlessModifier:
 # Configuration parameters: InverseMethods, InverseBlocks.
 Style/InverseMethods:
   Exclude:
-    - 'lib/jekyll-paginate-v3/config/normaliser/site_and_templates.rb'
-    - 'lib/jekyll-paginate-v3/pagination/model/core.rb'
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/numeric_and_datetime_entries.rb'
+    - 'lib/jekyll-paginate-flow/config/normaliser/site_and_templates.rb'
+    - 'lib/jekyll-paginate-flow/pagination/model/core.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/numeric_and_datetime_entries.rb'
 
 # Offense count: 7
 # This cop supports safe autocorrection (--autocorrect).
 Style/KeywordParametersOrder:
   Exclude:
-    - 'lib/jekyll-paginate-v3/pagination/model/pagination_pipeline.rb'
-    - 'lib/jekyll-paginate-v3/utils/paths.rb'
+    - 'lib/jekyll-paginate-flow/pagination/model/pagination_pipeline.rb'
+    - 'lib/jekyll-paginate-flow/utils/paths.rb'
 
 # Offense count: 3
 # This cop supports safe autocorrection (--autocorrect).
@@ -426,33 +426,33 @@ Style/KeywordParametersOrder:
 # SupportedStyles: line_count_dependent, lambda, literal
 Style/Lambda:
   Exclude:
-    - 'lib/jekyll-paginate-v3/pagination/model/pagination_pipeline.rb'
-    - 'lib/jekyll-paginate-v3/support/placeholder_template.rb'
+    - 'lib/jekyll-paginate-flow/pagination/model/pagination_pipeline.rb'
+    - 'lib/jekyll-paginate-flow/support/placeholder_template.rb'
 
 # Offense count: 9
 Style/MultilineBlockChain:
   Exclude:
-    - 'lib/jekyll-paginate-v3/config/normaliser/site_and_templates.rb'
-    - 'lib/jekyll-paginate-v3/query/sorter.rb'
-    - 'lib/jekyll-paginate-v3/templates/builder/index_entries.rb'
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/mode_detection.rb'
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/numeric_and_datetime_entries.rb'
-    - 'lib/jekyll-paginate-v3/templates/variant_expander.rb'
-    - 'lib/jekyll-paginate-v3/utils/paths.rb'
+    - 'lib/jekyll-paginate-flow/config/normaliser/site_and_templates.rb'
+    - 'lib/jekyll-paginate-flow/query/sorter.rb'
+    - 'lib/jekyll-paginate-flow/templates/builder/index_entries.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/mode_detection.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/numeric_and_datetime_entries.rb'
+    - 'lib/jekyll-paginate-flow/templates/variant_expander.rb'
+    - 'lib/jekyll-paginate-flow/utils/paths.rb'
 
 # Offense count: 1
 # This cop supports safe autocorrection (--autocorrect).
 Style/MultilineIfModifier:
   Exclude:
-    - 'lib/jekyll-paginate-v3/pagination/model/group_navigation_and_pages.rb'
+    - 'lib/jekyll-paginate-flow/pagination/model/group_navigation_and_pages.rb'
 
 # Offense count: 3
 # This cop supports safe autocorrection (--autocorrect).
 # Configuration parameters: AllowMethodComparison, ComparisonsThreshold.
 Style/MultipleComparison:
   Exclude:
-    - 'lib/jekyll-paginate-v3/query/filter/normalisation.rb'
-    - 'lib/jekyll-paginate-v3/support/loose_scalar.rb'
+    - 'lib/jekyll-paginate-flow/query/filter/normalisation.rb'
+    - 'lib/jekyll-paginate-flow/support/loose_scalar.rb'
 
 # Offense count: 4
 # This cop supports safe autocorrection (--autocorrect).
@@ -460,14 +460,14 @@ Style/MultipleComparison:
 # SupportedStyles: both, prefix, postfix
 Style/NegatedIf:
   Exclude:
-    - 'lib/jekyll-paginate-v3/query/filter/evaluation.rb'
-    - 'lib/jekyll-paginate-v3/support/frontmatter_path.rb'
+    - 'lib/jekyll-paginate-flow/query/filter/evaluation.rb'
+    - 'lib/jekyll-paginate-flow/support/frontmatter_path.rb'
 
 # Offense count: 1
 # This cop supports safe autocorrection (--autocorrect).
 Style/RedundantAssignment:
   Exclude:
-    - 'lib/jekyll-paginate-v3/templates/variant_expander.rb'
+    - 'lib/jekyll-paginate-flow/templates/variant_expander.rb'
 
 # Offense count: 1
 # This cop supports safe autocorrection (--autocorrect).
@@ -475,39 +475,39 @@ Style/RedundantAssignment:
 # AllowedMethods: infinite?, nonzero?
 Style/RedundantCondition:
   Exclude:
-    - 'lib/jekyll-paginate-v3/query/filter/evaluation.rb'
+    - 'lib/jekyll-paginate-flow/query/filter/evaluation.rb'
 
 # Offense count: 8
 # This cop supports safe autocorrection (--autocorrect).
 Style/RedundantFreeze:
   Exclude:
-    - 'lib/jekyll-paginate-v3/config/defaults.rb'
-    - 'lib/jekyll-paginate-v3/query/parser.rb'
-    - 'lib/jekyll-paginate-v3/utils/paths.rb'
+    - 'lib/jekyll-paginate-flow/config/defaults.rb'
+    - 'lib/jekyll-paginate-flow/query/parser.rb'
+    - 'lib/jekyll-paginate-flow/utils/paths.rb'
 
 # Offense count: 3
 # This cop supports safe autocorrection (--autocorrect).
 Style/RedundantParentheses:
   Exclude:
-    - 'lib/jekyll-paginate-v3/support/loose_scalar.rb'
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/alphabetic_and_shared_helpers.rb'
+    - 'lib/jekyll-paginate-flow/support/loose_scalar.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/alphabetic_and_shared_helpers.rb'
     - 'spec/support/integration_helpers.rb'
 
 # Offense count: 11
 # This cop supports safe autocorrection (--autocorrect).
 Style/RedundantSelf:
   Exclude:
-    - 'lib/jekyll-paginate-v3/pagination/pages/document.rb'
-    - 'lib/jekyll-paginate-v3/pagination/pages/page.rb'
-    - 'lib/jekyll-paginate-v3/pagination/pages/shadow_page.rb'
-    - 'lib/jekyll-paginate-v3/templates/document_template.rb'
-    - 'lib/jekyll-paginate-v3/templates/page_template.rb'
+    - 'lib/jekyll-paginate-flow/pagination/pages/document.rb'
+    - 'lib/jekyll-paginate-flow/pagination/pages/page.rb'
+    - 'lib/jekyll-paginate-flow/pagination/pages/shadow_page.rb'
+    - 'lib/jekyll-paginate-flow/templates/document_template.rb'
+    - 'lib/jekyll-paginate-flow/templates/page_template.rb'
 
 # Offense count: 1
 # This cop supports unsafe autocorrection (--autocorrect-all).
 Style/RedundantSort:
   Exclude:
-    - 'lib/jekyll-paginate-v3/pagination/model/core.rb'
+    - 'lib/jekyll-paginate-flow/pagination/model/core.rb'
 
 # Offense count: 1
 # This cop supports unsafe autocorrection (--autocorrect-all).
@@ -515,21 +515,21 @@ Style/RedundantSort:
 # AllowedMethods: present?, blank?, presence, try, try!
 Style/SafeNavigation:
   Exclude:
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/mode_detection.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/mode_detection.rb'
 
 # Offense count: 5
 # This cop supports unsafe autocorrection (--autocorrect-all).
 Style/SlicingWithRange:
   Exclude:
-    - 'lib/jekyll-paginate-v3/support/placeholder_template.rb'
-    - 'lib/jekyll-paginate-v3/utils/paths.rb'
+    - 'lib/jekyll-paginate-flow/support/placeholder_template.rb'
+    - 'lib/jekyll-paginate-flow/utils/paths.rb'
 
 # Offense count: 1
 # This cop supports safe autocorrection (--autocorrect).
 # Configuration parameters: AllowModifier.
 Style/SoleNestedConditional:
   Exclude:
-    - 'lib/jekyll-paginate-v3/templates/grouped_index/alphabetic_and_shared_helpers.rb'
+    - 'lib/jekyll-paginate-flow/templates/grouped_index/alphabetic_and_shared_helpers.rb'
 
 # Offense count: 3
 # This cop supports safe autocorrection (--autocorrect).
@@ -538,7 +538,7 @@ Style/SoleNestedConditional:
 Style/StringLiterals:
   Exclude:
     - 'Gemfile'
-    - 'jekyll-paginate-v3.gemspec'
+    - 'jekyll-paginate-flow.gemspec'
 
 # Offense count: 1
 # This cop supports safe autocorrection (--autocorrect).
@@ -546,7 +546,7 @@ Style/StringLiterals:
 # AllowedMethods: to_ary, to_a, to_c, to_enum, to_h, to_hash, to_i, to_int, to_io, to_open, to_path, to_proc, to_r, to_regexp, to_str, to_s, to_sym
 Style/TrivialAccessors:
   Exclude:
-    - 'lib/jekyll-paginate-v3/pagination/paginator/core.rb'
+    - 'lib/jekyll-paginate-flow/pagination/paginator/core.rb'
 
 # Offense count: 15
 # This cop supports safe autocorrection (--autocorrect).
@@ -554,7 +554,7 @@ Style/TrivialAccessors:
 # SupportedStyles: percent, brackets
 Style/WordArray:
   Exclude:
-    - 'lib/jekyll-paginate-v3/config/defaults.rb'
+    - 'lib/jekyll-paginate-flow/config/defaults.rb'
     - 'spec/integration/compatibility/v2/legacy_config_spec.rb'
     - 'spec/integration/pagination/layout_inheritance_validation_spec.rb'
     - 'spec/integration/query/filtering_spec.rb'

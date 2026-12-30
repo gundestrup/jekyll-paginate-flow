@@ -1,6 +1,6 @@
 # Security Policy
 
-This repository is a fork of [ConvincibleMedia/jekyll-paginate-v3](https://github.com/ConvincibleMedia/jekyll-paginate-v3).
+`jekyll-paginate-flow` is a fork of [ConvincibleMedia/jekyll-paginate-v3](https://github.com/ConvincibleMedia/jekyll-paginate-v3).
 
 - Vulnerabilities in code unchanged from upstream: please report them to
   the upstream project.

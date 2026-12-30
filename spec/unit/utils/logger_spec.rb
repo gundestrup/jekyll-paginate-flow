@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Utils::Logger do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Utils::Logger do
 	let(:jekyll_logger) { double('Jekyll logger', info: nil, warn: nil, error: nil) }
 
 	before do

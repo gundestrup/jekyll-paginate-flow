@@ -60,7 +60,7 @@ module IntegrationHelpers
 			config: {
 				'title' => 'Spec Site',
 				'url' => 'https://example.test',
-				'plugins' => ['jekyll-paginate-v3'],
+				'plugins' => ['jekyll-paginate-flow'],
 				'collections' => {
 					'products' => { 'output' => true },
 					'guides' => { 'output' => true },
