@@ -693,4 +693,75 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Config::Normaliser do
 			expect(config['sort']).to eq(['date desc'])
 		end
 	end
+
+	describe 'roadmap settings' do
+		def template_config_for(pagination)
+			site_config = described_class.normalise_site_config(
+				'pagination' => { 'enabled' => true }
+			)
+			described_class.normalise_template_config(site_config, pagination)
+		end
+
+		describe 'empty' do
+			it 'defaults to true and only disables on literal false' do
+				expect(template_config_for('enabled' => true, 'items' => 'posts')['empty']).to eq(true)
+				expect(template_config_for('enabled' => true, 'items' => 'posts', 'empty' => false)['empty']).to eq(false)
+				expect(template_config_for('enabled' => true, 'items' => 'posts', 'empty' => 'no')['empty']).to eq(true)
+			end
+		end
+
+		describe 'num_format' do
+			it 'is nil by default' do
+				expect(template_config_for('enabled' => true, 'items' => 'posts')['num_format']).to be_nil
+			end
+
+			it 'resolves preset names to separator specs' do
+				config = template_config_for('enabled' => true, 'items' => 'posts', 'num_format' => 'eu')
+				expect(config['num_format']).to eq(
+					'thousands_separator' => '.',
+					'decimal_separator' => ',',
+					'precision' => 0
+				)
+			end
+
+			it 'normalises explicit separator hashes' do
+				config = template_config_for(
+					'enabled' => true,
+					'items' => 'posts',
+					'num_format' => { 'thousands_separator' => ' ', 'decimal_separator' => ',', 'precision' => 2 }
+				)
+				expect(config['num_format']['precision']).to eq(2)
+			end
+
+			it 'raises on unknown preset names' do
+				expect do
+					template_config_for('enabled' => true, 'items' => 'posts', 'num_format' => 'klingon')
+				end.to raise_error(ArgumentError, /num_format/)
+			end
+		end
+
+		describe 'page_templates' do
+			it 'keeps rebuilt page2 fallback when only page1 is overridden' do
+				config = template_config_for(
+					'enabled' => true,
+					'items' => 'posts',
+					'permalink' => 'page/{{ num }}',
+					'page_templates' => { 'page1' => { 'permalink' => 'page/{{ num }}' } }
+				)
+
+				expect(config.dig('page_templates', 'page1', 'permalink')).to eq('page/{{ num }}')
+				expect(config.dig('page_templates', 'page2', 'permalink')).to eq('page/{{ num }}')
+			end
+
+			it 'applies page2 title overrides' do
+				config = template_config_for(
+					'enabled' => true,
+					'items' => 'posts',
+					'page_templates' => { 'page2' => { 'title' => 'p{{ num }}!' } }
+				)
+
+				expect(config.dig('page_templates', 'page2', 'title')).to eq('p{{ num }}!')
+			end
+		end
+	end
 end
