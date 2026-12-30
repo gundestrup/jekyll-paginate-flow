@@ -3,6 +3,8 @@
 
 ## Unreleased
 
+## 0.5.0
+
 ### Changed
 
 - **Breaking change**: the gem is now called `jekyll-paginate-flow`, a
