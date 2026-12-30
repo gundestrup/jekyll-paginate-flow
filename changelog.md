@@ -10,12 +10,18 @@
   other's. Give each entry a distinct `permalink`.
 - **Breaking change**: an unknown sort reorder style such as
   `date asc:zigzig` now raises an error instead of being ignored.
+- Pages of a template whose own URL ends in `.html` nest under the URL without
+  that extension: `/shop.html` is followed by `/shop/2`. Group pages move the
+  same way, from `/shop.html/news` to `/shop/news`, and `pagination.base` is
+  `/shop`. Templates with a directory-style permalink are unaffected.
 - `paginator.groups` lists each parent group once. With nested grouping it
   previously repeated the parent for every subgroup, and again for its group
   index. `count` is now the number of distinct items in the whole group.
 
 ### Fixed
 
+- Templates without a `permalink` (such as `shop.md`), or with one ending in
+  `.html`, no longer crash the build when they reach a second page.
 - `group_indexes` works with canonical permalinks such as
   `{{ category }}/{{ subcategory }} page/{{ num }}`, which failed the build
   with an unknown placeholder error.

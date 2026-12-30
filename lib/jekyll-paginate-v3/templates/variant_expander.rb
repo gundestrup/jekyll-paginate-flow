@@ -563,7 +563,7 @@ class VariantExpander
 		join_permalink_segments(base_template_permalink(template), part1)
 	end
 
-	# Returns the base permalink/URL for resolving grouped relative paths.
+	# Returns the base route for resolving grouped relative paths.
 	def base_template_permalink(template)
 		data = Utils.safe_hash(template.data)
 		permalink = data['permalink'].to_s.strip
@@ -572,7 +572,7 @@ class VariantExpander
 		end
 		permalink = '/' if permalink.empty?
 
-		Utils.ensure_leading_slash(permalink)
+		Utils.parent_route(Utils.ensure_leading_slash(permalink))
 	end
 
 	# Resolves group placeholders intrinsic to the source template route without
