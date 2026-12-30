@@ -78,6 +78,11 @@ class Normaliser
 				keywords: config['keywords']
 			)
 			apply_template_defaults_to_site_config!(config, normalised_template_defaults)
+			# Keep the explicit overrides apart from the built defaults so templates
+			# can inherit them without freezing the site's `title`/`permalink`.
+			config['_page_template_overrides'] = Utils.deep_copy(
+				Utils.safe_hash(extract_template_defaults_overrides(raw_overrides)['page_templates'])
+			)
 		end
 
 		# Resolves template syntax from local overrides, accepting both the
@@ -284,7 +289,7 @@ class Normaliser
 
 		# Normalises one template-default hash (used by site defaults and
 		# by per-template runtime config).
-		def normalise_template_defaults(template_defaults, raw_overrides:, split_delimiter:, keywords:)
+		def normalise_template_defaults(template_defaults, raw_overrides:, split_delimiter:, keywords:, inherited_page_templates: {})
 			config = Jekyll::Utils.deep_merge_hashes(
 				template_setting_defaults,
 				Utils.safe_hash(template_defaults)
@@ -320,7 +325,11 @@ class Normaliser
 			config['layouts'] = normalise_layout_overrides(config, split_delimiter: split_delimiter)
 			apply_grouping_config!(config, split_delimiter: split_delimiter, group_indexes_override: template_override_hash['group_indexes'])
 			config['slugify'] = normalise_slugify_config(config['slugify'])
-			config['page_templates'] = merge_page_template_overrides(config, template_override_hash['page_templates'])
+			config['page_templates'] = merge_page_template_overrides(
+				config,
+				inherited_page_template_overrides(inherited_page_templates, template_override_hash),
+				template_override_hash['page_templates']
+			)
 
 			config.delete('layout')
 			config.delete('index')
@@ -456,11 +465,22 @@ class Normaliser
 		# Merges user `page_templates` overrides over the rebuilt page1/page2
 		# defaults so a custom page-one route (for example `page/1`) or title
 		# pattern never clobbers the template's own `permalink`/`title` fallbacks.
-		def merge_page_template_overrides(config, raw_overrides)
-			Jekyll::Utils.deep_merge_hashes(
-				build_page_templates(config['title'], config['permalink']),
-				Utils.safe_hash(raw_overrides)
-			)
+		#
+		# Later override hashes win over earlier ones.
+		def merge_page_template_overrides(config, *override_hashes)
+			override_hashes.reduce(build_page_templates(config['title'], config['permalink'])) do |merged, overrides|
+				Jekyll::Utils.deep_merge_hashes(merged, Utils.safe_hash(overrides))
+			end
+		end
+
+		# Returns the site-level `page_templates` overrides one template inherits.
+		# A template's own `title`/`permalink` is more specific than the inherited
+		# page2 format it would otherwise be hidden by.
+		def inherited_page_template_overrides(inherited_page_templates, template_overrides)
+			inherited = Utils.deep_copy(Utils.safe_hash(inherited_page_templates))
+			page2 = Utils.safe_hash(inherited['page2'])
+			inherited['page2'] = page2.reject { |field, _| template_overrides.key?(field) }
+			inherited
 		end
 
 		# Purpose: Normalises items value into canonical form.

@@ -208,4 +208,32 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Query::Sorter, 'reorder styles' do
 		]
 		expect(titles(apply_sort(items, 'group asc:frequency'))).to eq(%w[a1 a2 a3 b1])
 	end
+
+	describe 'frequency reordering' do
+		def sorted_values(values, definition)
+			items = values.map { |value| build_item(value.nil? ? {} : { 'audience' => value }) }
+			apply_sort(items, definition).map { |item| item.data['audience'] }
+		end
+
+		it 'orders by occurrence count rather than by value' do
+			expect(sorted_values(%w[a b b c c c], 'audience asc:frequency')).to eq(%w[c c c b b a])
+		end
+
+		it 'keeps the sorted direction between equally frequent values' do
+			expect(sorted_values(%w[a b], 'audience asc:frequency')).to eq(%w[a b])
+			expect(sorted_values(%w[a b], 'audience desc:frequency')).to eq(%w[b a])
+		end
+
+		it 'honours empty placement however common missing values are' do
+			values = [nil, 'a', nil, 'b', 'b', nil]
+			expect(sorted_values(values, 'audience asc:frequency')).to eq(['b', 'b', 'a', nil, nil, nil])
+			expect(sorted_values(values, 'audience asc:frequency empty:first')).to eq([nil, nil, nil, 'b', 'b', 'a'])
+		end
+	end
+
+	it 'rejects unknown reorder styles instead of ignoring them' do
+		expect { described_class.parse('date asc:zigzig') }.to raise_error(
+			ArgumentError, /Unknown sort reorder style 'zigzig'.*cyclic, frequency, zigzag/
+		)
+	end
 end

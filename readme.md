@@ -194,7 +194,7 @@ pagination:
     permalink: users/{{ num }}
 ```
 
-Each entry is a full pagination config and can override any template default. The first entry keeps the normal page-one behaviour (it may retain the template's own URL); later entries emit all their pages under their own `permalink` — if `page_templates.page1.permalink` is left empty for a later entry, its numbered `permalink` is used for page one too, so the sets never collide (e.g. `users/1`, `users/2`...).
+Each entry is a full pagination config and can override any template default. The first entry keeps the normal page-one behaviour (it may retain the template's own URL); later entries emit all their pages under their own `permalink` — if `page_templates.page1.permalink` is left empty for a later entry, its numbered `permalink` is used for page one too (e.g. `users/1`, `users/2`...). Entries don't affect each other, but each one needs a distinct `permalink`: if two entries would emit the same URL, the build fails with an error naming both.
 
 ### Items
 
@@ -300,7 +300,7 @@ The syntax is `field [options]`. The options are:
 
 * direction: `asc`/`ascending` (default) or `desc`/`descending`.
 * empty handling: `empty:first` or `empty:last` (default) specifies how to handle items that lack that frontmatter entirely.
-* reorder style: appended to the direction with a colon, e.g. `date asc:zigzag`. After the normal sort the item order is reshuffled — `cyclic` rotates the list by half (the second half leads), `frequency` orders items by descending occurrence count of the sort value (most frequent first, sorted order preserved on ties), `zigzag` alternates extremes (min, max, next-min, next-max). Works with `asc:` and `desc:` alike.
+* reorder style: appended to the direction with a colon, e.g. `date asc:zigzag`. After the normal sort the item order is reshuffled — `cyclic` rotates the list by half (the second half leads), `frequency` orders items by descending occurrence count of the sort value (most frequent first, sorted order preserved on ties, items without a value placed by `empty:`), `zigzag` alternates extremes (min, max, next-min, next-max). Works with `asc:` and `desc:` alike. An unknown style is an error.
 
 `sort` doesn't have to be an array, a single sort field can just be a string directly.
 
@@ -329,6 +329,8 @@ pagination:
     page2:
       title: "{{ title }} (page {{ num }})"
 ```
+
+`page_templates` set in _config.yml is inherited by every template, field by field. A template's own `title`/`permalink` takes precedence over an inherited `page2` value.
 
 The permalink is resolved relative to the permalink of the template. So `permalink: "page/{{ num }}"` on a template located at `/news` would produce `news` as page 1, and `news/page/2` as page 2, etc.
 

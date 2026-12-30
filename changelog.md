@@ -3,6 +3,33 @@
 
 ## Unreleased
 
+### Changed
+
+- **Breaking change**: a `pagination` list whose entries emit the same URL
+  now fails the build. Previously one entry's pages silently overwrote the
+  other's. Give each entry a distinct `permalink`.
+- **Breaking change**: an unknown sort reorder style such as
+  `date asc:zigzig` now raises an error instead of being ignored.
+- `paginator.groups` lists each parent group once. With nested grouping it
+  previously repeated the parent for every subgroup, and again for its group
+  index. `count` is now the number of distinct items in the whole group.
+
+### Fixed
+
+- `group_indexes` works with canonical permalinks such as
+  `{{ category }}/{{ subcategory }} page/{{ num }}`, which failed the build
+  with an unknown placeholder error.
+- Group index URLs no longer contain unresolved placeholders when a path
+  segment mixes text or several group keys.
+- Group indexes list their children in the configured sort direction.
+- Entries of a `pagination` list no longer inherit the title, permalink or
+  group route of the first entry, change its retained page, or share its
+  group navigation. The source template is always consumed.
+- `page_templates` set in `_config.yml` is inherited by templates.
+- `asc:frequency` and `desc:frequency` honour `empty:first`/`empty:last`.
+- `num_format` separators longer than one character, such as `&nbsp;`, are
+  no longer reversed.
+
 ## 0.4.0 - 2026-12-30
 
 ### Fixed

@@ -111,7 +111,8 @@ class Normaliser
 			page_config,
 			raw_overrides: raw_template_pagination,
 			split_delimiter: syntax['split'],
-			keywords: site_config['keywords']
+			keywords: site_config['keywords'],
+			inherited_page_templates: site_config['_page_template_overrides']
 		)
 
 		migrate_legacy_shortcuts!(page_config, compatibility_mode, raw_template_pagination)

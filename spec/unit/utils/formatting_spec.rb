@@ -80,6 +80,19 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Utils do
 			expect(described_class.format_number_placeholder(-12_345, spec)).to eq('-12.345')
 		end
 
+		it 'inserts multi-character and special separators verbatim' do
+			{ '&nbsp;' => '1&nbsp;234&nbsp;567', '\\' => '1\\234\\567', '\\0' => '1\\0234\\0567' }.each do |separator, expected|
+				spec = { 'thousands_separator' => separator, 'decimal_separator' => '', 'precision' => 0 }
+				expect(described_class.format_number_placeholder(1_234_567, spec)).to eq(expected)
+			end
+		end
+
+		it 'leaves numbers below one thousand ungrouped' do
+			spec = { 'thousands_separator' => '.', 'decimal_separator' => ',', 'precision' => 0 }
+			expect(described_class.format_number_placeholder(999, spec)).to eq('999')
+			expect(described_class.format_number_placeholder(0, spec)).to eq('0')
+		end
+
 		it 'returns the plain number without a spec' do
 			expect(described_class.format_number_placeholder(1_234_567, nil)).to eq('1234567')
 		end
