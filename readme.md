@@ -332,7 +332,7 @@ pagination:
 
 `page_templates` set in _config.yml is inherited by every template, field by field. A template's own `title`/`permalink` takes precedence over an inherited `page2` value.
 
-The permalink is resolved relative to the permalink of the template. So `permalink: "page/{{ num }}"` on a template located at `/news` would produce `news` as page 1, and `news/page/2` as page 2, etc.
+The permalink is resolved relative to the permalink of the template. So `permalink: "page/{{ num }}"` on a template located at `/news` would produce `news` as page 1, and `news/page/2` as page 2, etc. If the template's own URL is a file such as `/news.html`, page 1 stays there and later pages use the URL without the extension (`/news/page/2`).
 
 `num_format` makes `{{ num }}`/`{{ max }}` in titles locale-friendly (permalinks always use plain digits). Either a preset name or an explicit format hash:
 

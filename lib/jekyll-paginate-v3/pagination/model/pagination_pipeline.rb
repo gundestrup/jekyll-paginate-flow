@@ -14,7 +14,7 @@ class Model
 	
 	def paginate_template(template, config_sets)
 		item_exclusions = pagination_item_exclusions_for_template(template)
-		template_route = template_first_page_url(template)
+		template_route = Utils.parent_route(template_first_page_url(template))
 
 		total_paginated_items = 0
 		total_indexes = 0

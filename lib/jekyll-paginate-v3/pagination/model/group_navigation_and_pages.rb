@@ -199,7 +199,7 @@ class Model
 		first_page_url = template_first_page_url(template)
 		return first_page_url if page_route_fragment.to_s.strip.empty?
 
-		join_url(first_page_url, page_route_fragment)
+		join_url(Utils.parent_route(first_page_url), page_route_fragment)
 	end
 
 	# Clears Jekyll's memoised URL before a retained source object receives its

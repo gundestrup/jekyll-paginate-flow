@@ -58,6 +58,15 @@ module Utils
 		raise ArgumentError, "Resolved route #{destination.inspect} for #{description} must remain beneath source template route #{base.inspect}."
 	end
 
+	# Returns the route other pages can nest beneath for one page URL.
+	#
+	# `/shop.html` is written as a file, so it cannot also be the directory
+	# holding `/shop.html/2`; its pages nest under `/shop` instead. An
+	# `index.html` nests under the directory that contains it.
+	def self.parent_route(route)
+		route.to_s.sub(%r{(?<=/)index\.html?\z}i, '').sub(/\.html?\z/i, '')
+	end
+
 	# Joins already-resolved relative route fragments for public metadata.
 	def self.join_route_fragments(*fragments)
 		fragments.map do |fragment|

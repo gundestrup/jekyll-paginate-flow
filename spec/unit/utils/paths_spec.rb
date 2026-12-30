@@ -81,4 +81,22 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Utils do
 			end.to raise_error(ArgumentError, /root-relative paths are supported only in v1 compatibility mode/)
 		end
 	end
+
+	describe '.parent_route' do
+		{
+			'/shop.html' => '/shop',
+			'/shop.htm' => '/shop',
+			'/index.html' => '/',
+			'/store/index.html' => '/store/',
+			'/myindex.html' => '/myindex',
+			'/shop/{{ category }}.html' => '/shop/{{ category }}',
+			'/shop/' => '/shop/',
+			'/release/v1.2/' => '/release/v1.2/',
+			'/feed.xml' => '/feed.xml'
+		}.each do |route, expected|
+			it "nests pages of #{route} under #{expected}" do
+				expect(described_class.parent_route(route)).to eq(expected)
+			end
+		end
+	end
 end
