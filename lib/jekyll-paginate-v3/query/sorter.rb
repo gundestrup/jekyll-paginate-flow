@@ -175,13 +175,18 @@ class Sorter
 			field = instruction['field_segments'] || instruction['field']
 			valued_items = items.map { |item| [item, first_field_value(item, field, frontmatter_path)] }
 			empty_items, present_items = valued_items.partition { |_, value| empty_value?(value) }
-			counts = present_items.map { |_, value| value.to_s }.tally
-
-			ordered = present_items.each_with_index.sort_by do |(_, value), index|
-				[-counts[value.to_s], index]
-			end.map(&:first)
+			ordered = order_by_frequency(present_items)
 			ordered = instruction['empty'] == 'first' ? empty_items + ordered : ordered + empty_items
 			ordered.map(&:first)
+		end
+
+		# Orders `[item, value]` pairs by descending value count, keeping the
+		# incoming order between equally frequent values.
+		def order_by_frequency(valued_items)
+			counts = valued_items.map { |_, value| value.to_s }.tally
+			valued_items.each_with_index.sort_by do |(_, value), index|
+				[-counts[value.to_s], index]
+			end.map(&:first)
 		end
 
 		# Binds sort placeholders and stores the structural field segments on

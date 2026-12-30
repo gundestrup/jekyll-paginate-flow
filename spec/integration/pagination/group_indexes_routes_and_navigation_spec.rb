@@ -8,7 +8,7 @@ RSpec.describe 'Pagination integration: group index routes, order and navigation
 		end
 	end
 
-	def build_grouped(template_permalink: '/shop/', **overrides, &block)
+	def build_grouped(template_path: 'shop.md', template_permalink: '/shop/', **overrides, &block)
 		pagination = {
 			'enabled' => true,
 			'items' => 'posts',
@@ -19,7 +19,7 @@ RSpec.describe 'Pagination integration: group index routes, order and navigation
 		files = jekyll_merge(
 			grouped_posts,
 			jekyll_files do
-				file 'shop.md' do
+				file template_path do
 					frontmatter('layout' => 'listing', 'title' => 'Shop', 'permalink' => template_permalink, 'pagination' => pagination)
 					contents('Template content')
 				end
@@ -54,6 +54,12 @@ RSpec.describe 'Pagination integration: group index routes, order and navigation
 		build_grouped('permalink' => 'page/{{ num }}', template_permalink: '/shop/{{ category }}/{{ sub }}/') do |site|
 			expect(index_urls(site)).to match_array(all_routes)
 			expect(page_by_url(site, '/shop/news/').data.dig('pagination', 'base')).to eq('/shop/news')
+		end
+	end
+
+	it 'uses the template file route when the template sets no permalink' do
+		build_grouped(template_path: 'shop/index.md', template_permalink: nil) do |site|
+			expect(index_urls(site)).to match_array(all_routes)
 		end
 	end
 
