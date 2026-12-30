@@ -112,6 +112,8 @@ pagination:
       root: 20
 ```
 
+Placeholders in the template's `title`/`permalink` bind only the group keys up to each index's level: on an intermediate group index, deeper-level placeholders such as `{{ subcategory }}` remain literal in the emitted title, while leaf indexes resolve every key.
+
 
 ### Group Navigation
 
