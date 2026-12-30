@@ -1,0 +1,78 @@
+name: Release gem
+
+# Publishes through RubyGems trusted publishing, so no API key or OTP is needed.
+# RubyGems trusts this repository, this filename and the `release` environment:
+# renaming either breaks publishing until the trusted publisher is updated.
+on:
+  push:
+    tags:
+      - "v*"
+  # Releases an existing tag, for example after a failed run.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to release, such as v0.5.0
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and publish RubyGem
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - name: Check out the release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+          persist-credentials: false
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: '3.4'
+
+      - name: Install dependencies
+        run: bundle install
+
+      - name: Verify the tag and changelog match the gem version
+        run: |
+          version="$(ruby -Ilib -r jekyll-paginate-flow/version -e 'puts Jekyll::Plugins::PaginateFlow::VERSION')"
+          if [ "v$version" != "$RELEASE_TAG" ]; then
+            echo "::error::Tag $RELEASE_TAG does not match gem version $version"
+            exit 1
+          fi
+          awk -v heading="## $version" '$0 == heading { found = 1; next } /^## / { found = 0 } found' changelog.md > "$RUNNER_TEMP/release-notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/release-notes.md"; then
+            echo "::error::changelog.md has no notes under '## $version'"
+            exit 1
+          fi
+          echo "GEM_FILE=pkg/jekyll-paginate-flow-$version.gem" >> "$GITHUB_ENV"
+
+      - name: Test, build and verify the gem
+        run: bundle exec rake build
+
+      - name: Configure trusted publishing
+        uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
+        with:
+          # RubyGems account ID, required for the first push of a new gem.
+          owner: '11503'
+
+      - name: Publish to RubyGems
+        run: gem push "$GEM_FILE"
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$RELEASE_TAG" "$GEM_FILE" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$RELEASE_TAG" --notes-file "$RUNNER_TEMP/release-notes.md"
