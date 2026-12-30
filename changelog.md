@@ -5,6 +5,12 @@
 
 ### Changed
 
+- **Breaking change**: the gem is now called `jekyll-paginate-flow`, a
+  continuation of `jekyll-paginate-v3`. Change the name in your `Gemfile` and
+  under `plugins:` in `_config.yml`; `pagination:` settings keep their names.
+  Do not install both gems. Ruby code must use
+  `Jekyll::Plugins::PaginateFlow` instead of `Jekyll::Plugins::PaginateV3`,
+  and the internal `paginate_v3` page data key is now `paginate_flow`.
 - **Breaking change**: a `pagination` list whose entries emit the same URL
   now fails the build. Previously one entry's pages silently overwrote the
   other's. Give each entry a distinct `permalink`.
@@ -20,6 +26,9 @@
 
 ### Fixed
 
+- A clean install on Ruby 3.4 or later no longer fails with
+  `cannot load such file -- bigdecimal`: the gem now depends on `bigdecimal`,
+  which Liquid needs but does not declare.
 - Templates without a `permalink` (such as `shop.md`), or with one ending in
   `.html`, no longer crash the build when they reach a second page.
 - `group_indexes` works with canonical permalinks such as

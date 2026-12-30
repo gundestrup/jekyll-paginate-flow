@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
 RSpec.describe 'gem packaging' do
-	let(:gemspec_path) { File.expand_path('../../jekyll-paginate-v3.gemspec', __dir__) }
+	let(:gemspec_path) { File.expand_path('../../jekyll-paginate-flow.gemspec', __dir__) }
 	let(:gemspec) { Gem::Specification.load(gemspec_path) }
 
 	it 'loads the gemspec and matches the library version' do
 		expect(gemspec).not_to be_nil
-		expect(gemspec.name).to eq('jekyll-paginate-v3')
-		expect(gemspec.version.to_s).to eq(Jekyll::Plugins::PaginateV3::VERSION)
+		expect(gemspec.name).to eq('jekyll-paginate-flow')
+		expect(gemspec.version.to_s).to eq(Jekyll::Plugins::PaginateFlow::VERSION)
 	end
 
 	it 'ships only files that exist in the repository' do
@@ -23,6 +23,10 @@ RSpec.describe 'gem packaging' do
 		expect(gemspec.homepage).to match(%r{\Ahttps://})
 		expect(gemspec.licenses).not_to be_empty
 		expect(gemspec.summary).not_to be_empty
+	end
+
+	it 'declares bigdecimal at runtime, which Liquid needs but does not declare' do
+		expect(gemspec.runtime_dependencies.map(&:name)).to contain_exactly('jekyll', 'bigdecimal')
 	end
 
 	it 'does not ship development artefacts' do

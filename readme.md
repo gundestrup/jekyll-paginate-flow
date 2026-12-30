@@ -1,14 +1,14 @@
-# Jekyll Paginate V3 <a href="https://gundestrup.github.io/flow/"><img align="right" src="https://gundestrup.github.io/flow/assets/badges/part-of-flow.svg?v=2" alt="Part of Flow software" height="40"></a>
+# Jekyll Paginate Flow <a href="https://gundestrup.github.io/flow/"><img align="right" src="https://gundestrup.github.io/flow/assets/badges/part-of-flow.svg?v=2" alt="Part of Flow software" height="40"></a>
 
 ![Alpha](https://img.shields.io/badge/status-alpha-red)
-[![CI](https://github.com/gundestrup/jekyll-paginate-v3/actions/workflows/ci.yml/badge.svg)](https://github.com/gundestrup/jekyll-paginate-v3/actions/workflows/ci.yml)
+[![CI](https://github.com/gundestrup/jekyll-paginate-flow/actions/workflows/ci.yml/badge.svg)](https://github.com/gundestrup/jekyll-paginate-flow/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-LGPL--3.0--or--later-blue)](https://www.gnu.org/licenses/lgpl-3.0.html)
-[![Codecov](https://codecov.io/gh/gundestrup/jekyll-paginate-v3/branch/master/graph/badge.svg)](https://codecov.io/gh/gundestrup/jekyll-paginate-v3)
-[![RubyGems](https://img.shields.io/gem/v/jekyll-paginate-v3)](https://rubygems.org/gems/jekyll-paginate-v3)
-[![Semgrep](https://img.shields.io/badge/Semgrep-CE%20scan-4B32C3?logo=semgrep&logoColor=white)](https://github.com/gundestrup/jekyll-paginate-v3/actions/workflows/ci.yml)
+[![Codecov](https://codecov.io/gh/gundestrup/jekyll-paginate-flow/branch/master/graph/badge.svg)](https://codecov.io/gh/gundestrup/jekyll-paginate-flow)
+[![RubyGems](https://img.shields.io/gem/v/jekyll-paginate-flow)](https://rubygems.org/gems/jekyll-paginate-flow)
+[![Semgrep](https://img.shields.io/badge/Semgrep-CE%20scan-4B32C3?logo=semgrep&logoColor=white)](https://github.com/gundestrup/jekyll-paginate-flow/actions/workflows/ci.yml)
 [![SonarCloud Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=gundestrup_jekyll-paginate-v3&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=gundestrup_jekyll-paginate-v3)
-[![CodeFactor](https://www.codefactor.io/repository/github/gundestrup/jekyll-paginate-v3/badge)](https://www.codefactor.io/repository/github/gundestrup/jekyll-paginate-v3)
-[<img src="https://devin.ai/assets/askdeepwiki.png" alt="Ask DeepWiki" height="20"/>](https://deepwiki.com/gundestrup/jekyll-paginate-v3)
+[![CodeFactor](https://www.codefactor.io/repository/github/gundestrup/jekyll-paginate-flow/badge)](https://www.codefactor.io/repository/github/gundestrup/jekyll-paginate-flow)
+[<img src="https://devin.ai/assets/askdeepwiki.png" alt="Ask DeepWiki" height="20"/>](https://deepwiki.com/gundestrup/jekyll-paginate-flow)
 
 Flexible and configurable pagination for Jekyll 3.9+.
 
@@ -30,13 +30,13 @@ Pagination templates can be created manually (create the files in your site) or 
 <!-- markdownlint-disable MD033 -->
 <picture>
   <source
-    srcset="docs/assets/jekyll-paginate-v3-demo.avif"
+    srcset="docs/assets/jekyll-paginate-flow-demo.avif"
     type="image/avif">
   <source
-    srcset="docs/assets/jekyll-paginate-v3-demo.webp"
+    srcset="docs/assets/jekyll-paginate-flow-demo.webp"
     type="image/webp">
-  <img src="docs/assets/jekyll-paginate-v3-demo.png"
-       alt="jekyll-paginate-v3 demo">
+  <img src="docs/assets/jekyll-paginate-flow-demo.png"
+       alt="jekyll-paginate-flow demo">
 </picture>
 <!-- markdownlint-enable MD033 -->
 
@@ -47,7 +47,7 @@ Include the plugin in your project:
 ```ruby
 # Gemfile
 group :jekyll_plugins do
-  gem 'jekyll-paginate-v3'
+  gem 'jekyll-paginate-flow'
 end
 ```
 
@@ -174,9 +174,9 @@ pagination:
   # further config
 ```
 
-However, PaginateV3 needs to *find* this page/document. It looks for templates according to the configuration at `pagination.templates.location`, which uses the [Search Format](#search-format). By default this is `pages`, so pagination templates must be site pages. However, for example, you could create a special collection just for your templates, e.g. `index`, and set `pagination.templates.location: index`.
+However, PaginateFlow needs to *find* this page/document. It looks for templates according to the configuration at `pagination.templates.location`, which uses the [Search Format](#search-format). By default this is `pages`, so pagination templates must be site pages. However, for example, you could create a special collection just for your templates, e.g. `index`, and set `pagination.templates.location: index`.
 
-Having found a template, PaginateV3 creates index pages as required. E.g. if your settings specify 10 items to a page, and there are 15 items, it will create two index pages (for items 1–10 and 11–15).
+Having found a template, PaginateFlow creates index pages as required. E.g. if your settings specify 10 items to a page, and there are 15 items, it will create two index pages (for items 1–10 and 11–15).
 
 One template can also be paginated several times by giving `pagination` a *list* of configs instead of a single hash:
 
@@ -558,9 +558,21 @@ The following keywords have special meaning in certain contexts within paginatio
 * `items`
 
 
+## Migrating from jekyll-paginate-v3
+
+This gem is a fork of [`jekyll-paginate-v3`](https://github.com/ConvincibleMedia/jekyll-paginate-v3) by ConvincibleMedia, continued under a new name so that fixes and new features can be released. The original LGPL-3.0-or-later licence is retained.
+
+1. In your `Gemfile`, replace `gem 'jekyll-paginate-v3'` with `gem 'jekyll-paginate-flow'`.
+2. If `_config.yml` lists `jekyll-paginate-v3` under `plugins:`, rename it there too.
+3. Run `bundle install`.
+
+Your `pagination:` settings keep the same names. Read the [changelog](changelog.md) for behaviour changes since the version you used.
+
+Do not install both gems: each would process the same `pagination:` settings.
+
 ## Compatibility
 
-PaginateV3 can be used as an enhanced replacement for [PaginateV2](https://github.com/sverrirs/jekyll-paginate-v2) or even [V1](https://github.com/jekyll/jekyll-paginate).
+PaginateFlow can be used as an enhanced replacement for [PaginateV2](https://github.com/sverrirs/jekyll-paginate-v2) or even [V1](https://github.com/jekyll/jekyll-paginate).
 
 Set `pagination: compatibility: v1` or `v2` in your site config to enable compatibility mode. This does not guarantee that behaviour will be identical to those gems, but it will do its best to read your existing config and interpret it, and behave, as you originally intended.
 

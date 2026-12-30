@@ -56,7 +56,7 @@ RSpec.describe 'Pagination integration: generated templates in pages' do
 			expect(items.map { |entry| entry.data.fetch('title') }).not_to include('Mixed Listing', 'Generated Listing - 2')
 			expect(generated_template_entry.data.dig('pagination', 'template')).to eq(true)
 			expect(generated_template_entry.data.dig('pagination', 'index')).not_to eq(true)
-			expect(generated_template_entry.data.dig('paginate_v3', 'generated_template')).to eq(true)
+			expect(generated_template_entry.data.dig('paginate_flow', 'generated_template')).to eq(true)
 		end
 	end
 

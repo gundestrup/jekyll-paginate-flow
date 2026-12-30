@@ -2,7 +2,7 @@ title: Golden Fixture Site
 url: https://golden.test
 
 plugins:
-  - jekyll-paginate-v3
+  - jekyll-paginate-flow
 
 pagination:
   enabled: true

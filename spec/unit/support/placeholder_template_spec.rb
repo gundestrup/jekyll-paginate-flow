@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-PlaceholderTemplateValue = Jekyll::Plugins::PaginateV3::Support::PlaceholderTemplate::Value
+PlaceholderTemplateValue = Jekyll::Plugins::PaginateFlow::Support::PlaceholderTemplate::Value
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Support::PlaceholderTemplate do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Support::PlaceholderTemplate do
 	def parse(source, allowed: %w[category num], allowed_filters: nil, unknown: described_class::UNKNOWN_ERROR)
 		described_class.parse(
 			source,

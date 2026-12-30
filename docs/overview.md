@@ -1,6 +1,6 @@
-# Jekyll Paginate V3
+# Jekyll Paginate Flow
 
-Jekyll Paginate V3 is a build-time pagination engine for Jekyll. It discovers pagination templates in the site's content graph, resolves the content selected by each template, and replaces those templates with navigable index pages or collection documents.
+Jekyll Paginate Flow is a build-time pagination engine for Jekyll. It discovers pagination templates in the site's content graph, resolves the content selected by each template, and replaces those templates with navigable index pages or collection documents.
 
 * Hand-authored or configuration-generated pagination templates.
 * Items sourced from pages, named collections, all collections, or path-filtered combinations.
@@ -29,12 +29,12 @@ The pipeline works with five main concepts:
 
 The runtime is organised by responsibility:
 
-* [`lib/jekyll-paginate-v3.rb`](../lib/jekyll-paginate-v3.rb) loads the plugin and its components.
-* [`generators/pagination_generator.rb`](../lib/jekyll-paginate-v3/generators/pagination_generator.rb) is the Jekyll lifecycle adapter. It normalises site configuration, supplies logging and site-mutation callbacks, and invokes the runtime model.
-* [`config/`](../lib/jekyll-paginate-v3/config) owns defaults, canonical normalisation, and compatibility translation. Downstream code should consume normalised configuration rather than reinterpret public shorthand.
-* [`query/`](../lib/jekyll-paginate-v3/query) resolves the shared site-search format and applies filtering and stable multi-level sorting.
-* [`templates/`](../lib/jekyll-paginate-v3/templates) creates configured templates, expands grouping and layout variants, and constructs grouping metadata.
-* [`pagination/model/`](../lib/jekyll-paginate-v3/pagination/model) coordinates discovery, item resolution, variant processing, page emission, and cross-index navigation.
-* [`pagination/pages/`](../lib/jekyll-paginate-v3/pagination/pages) contains the page, document, and shadow-page adapters used for different output destinations.
-* [`pagination/paginator/`](../lib/jekyll-paginate-v3/pagination/paginator) contains the Liquid drops representing pagination state and navigation references.
-* [`support/`](../lib/jekyll-paginate-v3/support) and [`utils/`](../lib/jekyll-paginate-v3/utils) provide shared value processing, nested frontmatter traversal, path handling, page-window calculation, formatting, and logging.
+* [`lib/jekyll-paginate-flow.rb`](../lib/jekyll-paginate-flow.rb) loads the plugin and its components.
+* [`generators/pagination_generator.rb`](../lib/jekyll-paginate-flow/generators/pagination_generator.rb) is the Jekyll lifecycle adapter. It normalises site configuration, supplies logging and site-mutation callbacks, and invokes the runtime model.
+* [`config/`](../lib/jekyll-paginate-flow/config) owns defaults, canonical normalisation, and compatibility translation. Downstream code should consume normalised configuration rather than reinterpret public shorthand.
+* [`query/`](../lib/jekyll-paginate-flow/query) resolves the shared site-search format and applies filtering and stable multi-level sorting.
+* [`templates/`](../lib/jekyll-paginate-flow/templates) creates configured templates, expands grouping and layout variants, and constructs grouping metadata.
+* [`pagination/model/`](../lib/jekyll-paginate-flow/pagination/model) coordinates discovery, item resolution, variant processing, page emission, and cross-index navigation.
+* [`pagination/pages/`](../lib/jekyll-paginate-flow/pagination/pages) contains the page, document, and shadow-page adapters used for different output destinations.
+* [`pagination/paginator/`](../lib/jekyll-paginate-flow/pagination/paginator) contains the Liquid drops representing pagination state and navigation references.
+* [`support/`](../lib/jekyll-paginate-flow/support) and [`utils/`](../lib/jekyll-paginate-flow/utils) provide shared value processing, nested frontmatter traversal, path handling, page-window calculation, formatting, and logging.

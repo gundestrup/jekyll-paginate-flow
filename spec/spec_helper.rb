@@ -22,7 +22,7 @@ end
 
 require 'rspec'
 require 'jekyll_test_harness'
-require 'jekyll-paginate-v3'
+require 'jekyll-paginate-flow'
 
 require_relative 'support/integration_helpers'
 

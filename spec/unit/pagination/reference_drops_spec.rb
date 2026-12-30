@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Pagination::IndexReference do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Pagination::IndexReference do
 	it 'exposes end via liquid_method_missing because end is a Ruby keyword' do
 		reference = described_class.new(
 			num: 1,
@@ -14,7 +14,7 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Pagination::IndexReference do
 	end
 end
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Pagination::TrailReference do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Pagination::TrailReference do
 	it 'serialises trail metadata including current and distance' do
 		reference = described_class.new(
 			num: 2,
@@ -38,7 +38,7 @@ RSpec.describe Jekyll::Plugins::PaginateV3::Pagination::TrailReference do
 	end
 end
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Pagination::GroupReference do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Pagination::GroupReference do
 	it 'exposes the range end via liquid_method_missing and to_h' do
 		reference = described_class.new(
 			num: 1,

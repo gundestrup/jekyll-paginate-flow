@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-unless defined?(PaginateV3IdentityProbeGenerator)
+unless defined?(PaginateFlowIdentityProbeGenerator)
 	# Captures pagination templates before the lowest-priority PV3 generator runs
 	# so integration examples can verify exact identity and plugin-owned state.
-	class PaginateV3IdentityProbeGenerator < Jekyll::Generator
+	class PaginateFlowIdentityProbeGenerator < Jekyll::Generator
 
 		safe true
 		priority :high

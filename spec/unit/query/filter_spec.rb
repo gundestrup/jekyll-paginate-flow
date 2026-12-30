@@ -3,7 +3,7 @@
 FilterTestCollection = Struct.new(:label)
 FilterTestItem = Struct.new(:data, :collection, :path)
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Query::Filter do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Query::Filter do
 	# Builds a minimal item object compatible with filter evaluation.
 	def build_item(data, collection: nil, path: nil)
 		collection_object = collection.nil? ? nil : FilterTestCollection.new(collection)

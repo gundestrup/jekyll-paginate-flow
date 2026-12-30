@@ -2,7 +2,7 @@
 
 ItemsSpecItem = Struct.new(:data)
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Utils do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Utils do
 	describe '.calculate_number_of_pages' do
 		it 'returns the page count for fixed per-page values' do
 			expect(described_class.calculate_number_of_pages(Array.new(7), 3)).to eq(3)

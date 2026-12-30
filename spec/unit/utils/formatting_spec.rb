@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Utils do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Utils do
 	describe '.normalise_layout_name' do
 		it 'preserves nested layout paths while removing an optional extension' do
 			expect(described_class.normalise_layout_name('html/product/listing.html')).to eq('html/product/listing')

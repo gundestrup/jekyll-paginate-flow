@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Jekyll::Plugins::PaginateV3::Config::Normaliser do
+RSpec.describe Jekyll::Plugins::PaginateFlow::Config::Normaliser do
 	describe '.normalise_site_config' do
 		it 'treats documented bunch as an alias for grouped range configuration' do
 			config = described_class.normalise_site_config(
