@@ -7,7 +7,6 @@ Gem::Specification.new do |spec|
 	spec.name = 'jekyll-paginate-flow'
 	spec.version = Jekyll::Plugins::PaginateFlow::VERSION
 	spec.authors = ['Convincible', 'Svend Gundestrup']
-	spec.email = ['development@convincible.media']
 
 	spec.summary = "Flexible, configurable pagination for Jekyll websites."
 	# NOTE: rubygems.org renders the description through RDoc::Markup only
