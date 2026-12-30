@@ -6,7 +6,7 @@
 [![Codecov](https://codecov.io/gh/gundestrup/jekyll-paginate-flow/branch/master/graph/badge.svg)](https://codecov.io/gh/gundestrup/jekyll-paginate-flow)
 [![RubyGems](https://img.shields.io/gem/v/jekyll-paginate-flow)](https://rubygems.org/gems/jekyll-paginate-flow)
 [![Semgrep](https://img.shields.io/badge/Semgrep-CE%20scan-4B32C3?logo=semgrep&logoColor=white)](https://github.com/gundestrup/jekyll-paginate-flow/actions/workflows/ci.yml)
-[![SonarCloud Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=gundestrup_jekyll-paginate-v3&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=gundestrup_jekyll-paginate-v3)
+[![SonarCloud Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=gundestrup_jekyll-paginate-flow&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=gundestrup_jekyll-paginate-flow)
 [![CodeFactor](https://www.codefactor.io/repository/github/gundestrup/jekyll-paginate-flow/badge)](https://www.codefactor.io/repository/github/gundestrup/jekyll-paginate-flow)
 [<img src="https://devin.ai/assets/askdeepwiki.png" alt="Ask DeepWiki" height="20"/>](https://deepwiki.com/gundestrup/jekyll-paginate-flow)
 
