@@ -3,6 +3,8 @@
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-30
+
 ### Fixed
 
 - Group-index pages no longer reject deeper-level group placeholders in
