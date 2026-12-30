@@ -25,6 +25,10 @@ RSpec.describe 'gem packaging' do
 		expect(gemspec.summary).not_to be_empty
 	end
 
+	it 'declares bigdecimal at runtime, which Liquid needs but does not declare' do
+		expect(gemspec.runtime_dependencies.map(&:name)).to contain_exactly('jekyll', 'bigdecimal')
+	end
+
 	it 'does not ship development artefacts' do
 		expect(gemspec.files.grep(%r{\A(spec|coverage|pkg|\.github)/})).to be_empty
 	end

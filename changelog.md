@@ -26,6 +26,9 @@
 
 ### Fixed
 
+- A clean install on Ruby 3.4 or later no longer fails with
+  `cannot load such file -- bigdecimal`: the gem now depends on `bigdecimal`,
+  which Liquid needs but does not declare.
 - Templates without a `permalink` (such as `shop.md`), or with one ending in
   `.html`, no longer crash the build when they reach a second page.
 - `group_indexes` works with canonical permalinks such as
